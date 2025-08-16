@@ -36,6 +36,7 @@ socketio = SocketIO(app, cors_allowed_origins="*")
 movie_metadata = []
 movie_embeddings = {}
 results_cache = {}  # Cache for storing results
+RESULTS_FILE = "news_results.json"  # File to store persistent results
 
 def load_movie_data():
     """Load movie metadata and create embeddings."""
@@ -68,6 +69,41 @@ def load_movie_data():
         print(f"❌ Error loading movie data: {e}")
         movie_metadata = []
         movie_embeddings = {}
+
+def load_stored_results():
+    """Load previously stored results from file."""
+    global results_cache
+    try:
+        if os.path.exists(RESULTS_FILE):
+            with open(RESULTS_FILE, 'r', encoding='utf-8') as f:
+                stored_results = json.load(f)
+                # Convert timestamp strings back to datetime objects for cache validation
+                for key, value in stored_results.items():
+                    if 'timestamp' in value:
+                        value['timestamp'] = datetime.fromisoformat(value['timestamp'])
+                results_cache.update(stored_results)
+                print(f"✅ Loaded {len(stored_results)} stored results")
+        else:
+            print("📝 No stored results found, starting with empty cache")
+    except Exception as e:
+        print(f"⚠️  Error loading stored results: {e}")
+
+def save_results_to_file():
+    """Save current results cache to file."""
+    try:
+        # Convert datetime objects to ISO strings for JSON serialization
+        serializable_cache = {}
+        for key, value in results_cache.items():
+            serializable_value = value.copy()
+            if 'timestamp' in serializable_value:
+                serializable_value['timestamp'] = serializable_value['timestamp'].isoformat()
+            serializable_cache[key] = serializable_value
+        
+        with open(RESULTS_FILE, 'w', encoding='utf-8') as f:
+            json.dump(serializable_cache, f, indent=2, ensure_ascii=False)
+        print(f"💾 Saved {len(serializable_cache)} results to {RESULTS_FILE}")
+    except Exception as e:
+        print(f"❌ Error saving results to file: {e}")
 
 
 @app.route('/')
@@ -140,15 +176,21 @@ def get_movie_news(movie_id):
     if not movie:
         return jsonify({'error': 'Movie not found'}), 404
     
+    # Check if refresh is requested
+    refresh_requested = request.args.get('refresh', 'false').lower() == 'true'
+    
     # Check if we have cached results
     cache_key = f"movie_{movie_id}"
-    if cache_key in results_cache:
+    if cache_key in results_cache and not refresh_requested:
         cached_result = results_cache[cache_key]
         # Check if cache is still valid (less than 1 hour old)
         if (datetime.now() - cached_result['timestamp']).total_seconds() < 3600:
+            print(f"📋 Returning cached results for movie {movie_id}")
             return jsonify(cached_result['data'])
     
     try:
+        print(f"🔄 Fetching fresh news for movie {movie_id}")
+        
         # Generate optimized queries
         selector = MovieSelector()
         optimized_queries = selector.get_gnews_optimized_queries(movie)
@@ -160,19 +202,23 @@ def get_movie_news(movie_id):
         result = run_news_ingestion_with_embeddings(primary_query, movie_embeddings, movie_metadata)
 
         print("Result" ,result)
+        
         # Process results to extract articles
-        articles = []
+        relevant_articles = []
+        rejected_articles = []
+        
         if 'relevant_articles' in result:
-            # Use the new structured format
-            articles = result['relevant_articles']
+            relevant_articles = result['relevant_articles']
+        if 'rejected_articles' in result:
+            rejected_articles = result['rejected_articles']
         elif 'agent_output' in result:
             # Parse the agent output to extract articles (fallback)
-            articles = [{'title': 'News from Agent', 'content': result['agent_output']}]
+            relevant_articles = [{'title': 'News from Agent', 'content': result['agent_output']}]
         
         # Add embedding relevance if available
-        if movie_embeddings and articles:
+        if movie_embeddings:
             checker = EmbeddingRelevanceChecker()
-            for article in articles:
+            for article in relevant_articles + rejected_articles:
                 if 'title' in article and ('content' in article or 'description' in article):
                     content = article.get('content', article.get('description', ''))
                     embedding_results = checker.get_top_matches(
@@ -188,8 +234,10 @@ def get_movie_news(movie_id):
             'movie': movie,
             'query_used': primary_query,
             'optimized_queries': optimized_queries,
-            'articles': articles,
-            'total_relevant': len(articles),
+            'relevant_articles': relevant_articles,
+            'rejected_articles': rejected_articles,
+            'total_relevant': len(relevant_articles),
+            'total_rejected': len(rejected_articles),
             'queries_tried': result.get('queries_tried', []),
             'summary': result.get('summary', ''),
             'ai_relevance': 'Completed via Agent',
@@ -203,6 +251,9 @@ def get_movie_news(movie_id):
             'timestamp': datetime.now()
         }
         
+        # Save results to file
+        save_results_to_file()
+        
         return jsonify(final_result)
         
     except Exception as e:
@@ -210,7 +261,8 @@ def get_movie_news(movie_id):
         return jsonify({
             'error': str(e),
             'movie': movie,
-            'articles': []
+            'relevant_articles': [],
+            'rejected_articles': []
         }), 500
 
 
@@ -228,16 +280,20 @@ def get_custom_news():
         result = run_news_ingestion_with_embeddings(topic, movie_embeddings, movie_metadata)
         
         # Process results
-        articles = []
+        relevant_articles = []
+        rejected_articles = []
+        
         if 'relevant_articles' in result:
-            articles = result['relevant_articles']
+            relevant_articles = result['relevant_articles']
+        if 'rejected_articles' in result:
+            rejected_articles = result['rejected_articles']
         elif 'agent_output' in result:
-            articles = [{'title': 'News from Agent', 'content': result['agent_output']}]
+            relevant_articles = [{'title': 'News from Agent', 'content': result['agent_output']}]
         
         # Add embedding relevance if available
-        if movie_embeddings and articles:
+        if movie_embeddings:
             checker = EmbeddingRelevanceChecker()
-            for article in articles:
+            for article in relevant_articles + rejected_articles:
                 if 'title' in article and ('content' in article or 'description' in article):
                     content = article.get('content', article.get('description', ''))
                     embedding_results = checker.get_top_matches(
@@ -250,8 +306,10 @@ def get_custom_news():
         
         return jsonify({
             'topic': topic,
-            'articles': articles,
-            'total_relevant': len(articles),
+            'relevant_articles': relevant_articles,
+            'rejected_articles': rejected_articles,
+            'total_relevant': len(relevant_articles),
+            'total_rejected': len(rejected_articles),
             'queries_tried': result.get('queries_tried', []),
             'summary': result.get('summary', ''),
             'ai_relevance': 'Completed via Agent',
@@ -338,6 +396,7 @@ def main():
     
     # Load movie data
     load_movie_data()
+    load_stored_results()  # Load stored results on startup
     
     # Check if templates exist
     if not os.path.exists("templates"):

@@ -220,11 +220,21 @@ function displayMovieDetails(movie, newsData) {
                     </button>
                 </div>
                 
-                <!-- Summary Section -->
+                <!-- Summary Section (Collapsible) -->
                 ${newsData.summary ? `
-                <div class="alert alert-info mb-3">
-                    <h6><i class="fas fa-info-circle"></i> Summary:</h6>
-                    <pre style="white-space: pre-wrap; font-size: 0.9em;">${newsData.summary}</pre>
+                <div class="accordion mb-4" id="summaryAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="summaryHeader">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#summaryCollapse">
+                                <i class="fas fa-info-circle"></i> AI Summary (Click to expand)
+                            </button>
+                        </h2>
+                        <div id="summaryCollapse" class="accordion-collapse collapse" data-bs-parent="#summaryAccordion">
+                            <div class="accordion-body">
+                                <pre style="white-space: pre-wrap; font-size: 0.9em;">${newsData.summary}</pre>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 ` : ''}
                 
@@ -288,7 +298,7 @@ function _displayArticlesList(articles, type) {
         const badgeText = isRelevant ? 'Relevant' : 'Rejected';
         
         content += `
-            <div class="card mb-3 mt-3">
+            <div class="card mb-3 mt-3 article-card ${type}">
                 <div class="card-body">
                     <h6 class="card-title">${article.title || 'Article ' + (index + 1)}</h6>
                     <p class="card-text">${article.description || article.content || 'No content available'}</p>
@@ -472,11 +482,21 @@ function displayCustomNewsResults(topic, newsData) {
             </div>
             <div class="card-body">
                 
-                <!-- Summary Section -->
+                <!-- Summary Section (Collapsible) -->
                 ${newsData.summary ? `
-                <div class="alert alert-info mb-3">
-                    <h6><i class="fas fa-info-circle"></i> Summary:</h6>
-                    <pre style="white-space: pre-wrap; font-size: 0.9em;">${newsData.summary}</pre>
+                <div class="accordion mb-4" id="customSummaryAccordion">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="customSummaryHeader">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#customSummaryCollapse">
+                                <i class="fas fa-info-circle"></i> AI Summary (Click to expand)
+                            </button>
+                        </h2>
+                        <div id="customSummaryCollapse" class="accordion-collapse collapse" data-bs-parent="#customSummaryAccordion">
+                            <div class="accordion-body">
+                                <pre style="white-space: pre-wrap; font-size: 0.9em;">${newsData.summary}</pre>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 ` : ''}
                 

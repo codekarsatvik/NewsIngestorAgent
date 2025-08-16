@@ -1,0 +1,1762 @@
+{
+  "movie_3": {
+    "data": {
+      "movie": {
+        "id": 3,
+        "title": "PANCHAYAT",
+        "year": 2020,
+        "type": "TV Series",
+        "description": "A comedy-drama series about an engineering graduate who reluctantly becomes a Panchayat secretary in a remote village, learning about rural governance and life.",
+        "cast": [
+          "Jitendra Kumar",
+          "Raghubir Yadav",
+          "Neena Gupta"
+        ],
+        "director": "Deepak Kumar Mishra",
+        "genre": [
+          "Comedy",
+          "Drama",
+          "Rural Life"
+        ],
+        "imdb_rating": 8.9,
+        "keywords": [
+          "panchayat",
+          "rural governance",
+          "village life",
+          "comedy",
+          "Indian politics"
+        ]
+      },
+      "query_used": "PANCHAYAT TV Series",
+      "optimized_queries": [
+        "PANCHAYAT TV Series",
+        "PANCHAYAT Review",
+        "PANCHAYAT Cast",
+        "PANCHAYAT Box Office",
+        "PANCHAYAT Trailer"
+      ],
+      "relevant_articles": [
+        {
+          "title": "'Panchayat' Leads, 'Heeramandi' Shines in Indian Streaming Mid-Year",
+          "description": "Prime Video's 'Panchayat' Season 3 was the most viewed show in India in the first half of 2024, according to a mid-year report by Ormax Media.",
+          "url": "https://variety.com/2024/tv/news/panchayat-heeramandi-india-streaming-viewership-2024-report-1236076570/",
+          "publishedAt": "2024-07-18T07:44:15Z",
+          "source": "Variety",
+          "query_used": "PANCHAYAT",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": {
+            "similarity_score": 65.7,
+            "movie_title": "PANCHAYAT",
+            "movie_type": "TV Series",
+            "movie_year": 2020
+          },
+          "rejection_reason": null,
+          "embedding_relevance": [
+            {
+              "movie_id": 3,
+              "movie_title": "PANCHAYAT",
+              "similarity_score": 0.6574,
+              "relevance_percentage": 65.7,
+              "movie_type": "TV Series",
+              "movie_year": 2020,
+              "movie_genre": [
+                "Comedy",
+                "Drama",
+                "Rural Life"
+              ],
+              "movie_cast": [
+                "Jitendra Kumar",
+                "Raghubir Yadav",
+                "Neena Gupta"
+              ]
+            }
+          ]
+        }
+      ],
+      "rejected_articles": [
+        {
+          "title": "UP Panchayat Offers ₹50K To 13 Rape Victim, Asks Her To Slap Accused",
+          "description": "A village panchayat in Maharajganj district, Uttar Pradesh offered a victim of rape Rs 50,000 and asked her to slap the accused five times.",
+          "url": "https://www.storypick.com/up-panchayat-rape-victim-compensation/",
+          "publishedAt": "2021-06-30T11:18:38Z",
+          "source": "Storypick",
+          "query_used": "PANCHAYAT",
+          "is_relevant": false,
+          "ai_relevance": "NO",
+          "cosine_similarity": {
+            "similarity_score": 45.7,
+            "movie_title": "PANCHAYAT",
+            "movie_type": "TV Series",
+            "movie_year": 2020
+          },
+          "rejection_reason": "Moderate semantic similarity (45.7%)",
+          "embedding_relevance": [
+            {
+              "movie_id": 3,
+              "movie_title": "PANCHAYAT",
+              "similarity_score": 0.4568,
+              "relevance_percentage": 45.7,
+              "movie_type": "TV Series",
+              "movie_year": 2020,
+              "movie_genre": [
+                "Comedy",
+                "Drama",
+                "Rural Life"
+              ],
+              "movie_cast": [
+                "Jitendra Kumar",
+                "Raghubir Yadav",
+                "Neena Gupta"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UP Panchayat Holds Lucky Draw To Pick Husband For Woman",
+          "description": "When the girl was asked to choose one of the guys to get married to, she was confused and couldn't decide. So the panchayat held a lucky draw!",
+          "url": "https://www.storypick.com/up-panchayat-lucky-draw-husband/",
+          "publishedAt": "2021-03-06T06:15:01Z",
+          "source": "Storypick",
+          "query_used": "PANCHAYAT",
+          "is_relevant": false,
+          "ai_relevance": "NO",
+          "cosine_similarity": {
+            "similarity_score": 44.4,
+            "movie_title": "PANCHAYAT",
+            "movie_type": "TV Series",
+            "movie_year": 2020
+          },
+          "rejection_reason": "Moderate semantic similarity (44.4%)",
+          "embedding_relevance": [
+            {
+              "movie_id": 3,
+              "movie_title": "PANCHAYAT",
+              "similarity_score": 0.4445,
+              "relevance_percentage": 44.4,
+              "movie_type": "TV Series",
+              "movie_year": 2020,
+              "movie_genre": [
+                "Comedy",
+                "Drama",
+                "Rural Life"
+              ],
+              "movie_cast": [
+                "Jitendra Kumar",
+                "Raghubir Yadav",
+                "Neena Gupta"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UP Khap Panchayat Bans Men From Wearing Shorts",
+          "description": "A prominent khap panchayat in Uttar Pradesh's Muzaffarnagar has banned men from wearing shorts in public as it looks \"distasteful\".",
+          "url": "https://www.storypick.com/up-panchayat-bans-shorts-for-men/",
+          "publishedAt": "2020-10-31T12:39:18Z",
+          "source": "Storypick",
+          "query_used": "PANCHAYAT",
+          "is_relevant": false,
+          "ai_relevance": "NO",
+          "cosine_similarity": {
+            "similarity_score": 34.4,
+            "movie_title": "PANCHAYAT",
+            "movie_type": "TV Series",
+            "movie_year": 2020
+          },
+          "rejection_reason": "Moderate semantic similarity (34.4%)",
+          "embedding_relevance": [
+            {
+              "movie_id": 3,
+              "movie_title": "PANCHAYAT",
+              "similarity_score": 0.3438,
+              "relevance_percentage": 34.4,
+              "movie_type": "TV Series",
+              "movie_year": 2020,
+              "movie_genre": [
+                "Comedy",
+                "Drama",
+                "Rural Life"
+              ],
+              "movie_cast": [
+                "Jitendra Kumar",
+                "Raghubir Yadav",
+                "Neena Gupta"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UP Panchayat Offers ₹50K To 13 Rape Victim, Asks Her To Slap Accused",
+          "description": "A village panchayat in Maharajganj district, Uttar Pradesh offered a victim of rape Rs 50,000 and asked her to slap the accused five times.",
+          "url": "https://www.storypick.com/up-panchayat-rape-victim-compensation/",
+          "publishedAt": "2021-06-30T11:18:38Z",
+          "source": "Storypick",
+          "query_used": "PANCHAYAT",
+          "is_relevant": false,
+          "ai_relevance": "NO",
+          "cosine_similarity": {
+            "similarity_score": 45.7,
+            "movie_title": "PANCHAYAT",
+            "movie_type": "TV Series",
+            "movie_year": 2020
+          },
+          "rejection_reason": "Moderate semantic similarity (45.7%)",
+          "embedding_relevance": [
+            {
+              "movie_id": 3,
+              "movie_title": "PANCHAYAT",
+              "similarity_score": 0.4568,
+              "relevance_percentage": 45.7,
+              "movie_type": "TV Series",
+              "movie_year": 2020,
+              "movie_genre": [
+                "Comedy",
+                "Drama",
+                "Rural Life"
+              ],
+              "movie_cast": [
+                "Jitendra Kumar",
+                "Raghubir Yadav",
+                "Neena Gupta"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UP Panchayat Holds Lucky Draw To Pick Husband For Woman",
+          "description": "When the girl was asked to choose one of the guys to get married to, she was confused and couldn't decide. So the panchayat held a lucky draw!",
+          "url": "https://www.storypick.com/up-panchayat-lucky-draw-husband/",
+          "publishedAt": "2021-03-06T06:15:01Z",
+          "source": "Storypick",
+          "query_used": "PANCHAYAT",
+          "is_relevant": false,
+          "ai_relevance": "NO",
+          "cosine_similarity": {
+            "similarity_score": 44.4,
+            "movie_title": "PANCHAYAT",
+            "movie_type": "TV Series",
+            "movie_year": 2020
+          },
+          "rejection_reason": "Moderate semantic similarity (44.4%)",
+          "embedding_relevance": [
+            {
+              "movie_id": 3,
+              "movie_title": "PANCHAYAT",
+              "similarity_score": 0.4445,
+              "relevance_percentage": 44.4,
+              "movie_type": "TV Series",
+              "movie_year": 2020,
+              "movie_genre": [
+                "Comedy",
+                "Drama",
+                "Rural Life"
+              ],
+              "movie_cast": [
+                "Jitendra Kumar",
+                "Raghubir Yadav",
+                "Neena Gupta"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "UP Khap Panchayat Bans Men From Wearing Shorts",
+          "description": "A prominent khap panchayat in Uttar Pradesh's Muzaffarnagar has banned men from wearing shorts in public as it looks \"distasteful\".",
+          "url": "https://www.storypick.com/up-panchayat-bans-shorts-for-men/",
+          "publishedAt": "2020-10-31T12:39:18Z",
+          "source": "Storypick",
+          "query_used": "PANCHAYAT",
+          "is_relevant": false,
+          "ai_relevance": "NO",
+          "cosine_similarity": {
+            "similarity_score": 34.4,
+            "movie_title": "PANCHAYAT",
+            "movie_type": "TV Series",
+            "movie_year": 2020
+          },
+          "rejection_reason": "Moderate semantic similarity (34.4%)",
+          "embedding_relevance": [
+            {
+              "movie_id": 3,
+              "movie_title": "PANCHAYAT",
+              "similarity_score": 0.3438,
+              "relevance_percentage": 34.4,
+              "movie_type": "TV Series",
+              "movie_year": 2020,
+              "movie_genre": [
+                "Comedy",
+                "Drama",
+                "Rural Life"
+              ],
+              "movie_cast": [
+                "Jitendra Kumar",
+                "Raghubir Yadav",
+                "Neena Gupta"
+              ]
+            }
+          ]
+        }
+      ],
+      "total_relevant": 1,
+      "total_rejected": 6,
+      "queries_tried": [
+        {
+          "query": "PANCHAYAT TV Series",
+          "relevant_articles": [],
+          "rejected_articles": [],
+          "total_found": 0,
+          "error": "No articles found"
+        },
+        {
+          "query": "PANCHAYAT",
+          "relevant_articles": [
+            {
+              "title": "'Panchayat' Leads, 'Heeramandi' Shines in Indian Streaming Mid-Year",
+              "description": "Prime Video's 'Panchayat' Season 3 was the most viewed show in India in the first half of 2024, according to a mid-year report by Ormax Media.",
+              "url": "https://variety.com/2024/tv/news/panchayat-heeramandi-india-streaming-viewership-2024-report-1236076570/",
+              "publishedAt": "2024-07-18T07:44:15Z",
+              "source": "Variety",
+              "query_used": "PANCHAYAT",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 65.7,
+                "movie_title": "PANCHAYAT",
+                "movie_type": "TV Series",
+                "movie_year": 2020
+              },
+              "rejection_reason": null,
+              "embedding_relevance": [
+                {
+                  "movie_id": 3,
+                  "movie_title": "PANCHAYAT",
+                  "similarity_score": 0.6574,
+                  "relevance_percentage": 65.7,
+                  "movie_type": "TV Series",
+                  "movie_year": 2020,
+                  "movie_genre": [
+                    "Comedy",
+                    "Drama",
+                    "Rural Life"
+                  ],
+                  "movie_cast": [
+                    "Jitendra Kumar",
+                    "Raghubir Yadav",
+                    "Neena Gupta"
+                  ]
+                }
+              ]
+            }
+          ],
+          "rejected_articles": [
+            {
+              "title": "UP Panchayat Offers ₹50K To 13 Rape Victim, Asks Her To Slap Accused",
+              "description": "A village panchayat in Maharajganj district, Uttar Pradesh offered a victim of rape Rs 50,000 and asked her to slap the accused five times.",
+              "url": "https://www.storypick.com/up-panchayat-rape-victim-compensation/",
+              "publishedAt": "2021-06-30T11:18:38Z",
+              "source": "Storypick",
+              "query_used": "PANCHAYAT",
+              "is_relevant": false,
+              "ai_relevance": "NO",
+              "cosine_similarity": {
+                "similarity_score": 45.7,
+                "movie_title": "PANCHAYAT",
+                "movie_type": "TV Series",
+                "movie_year": 2020
+              },
+              "rejection_reason": "Moderate semantic similarity (45.7%)",
+              "embedding_relevance": [
+                {
+                  "movie_id": 3,
+                  "movie_title": "PANCHAYAT",
+                  "similarity_score": 0.4568,
+                  "relevance_percentage": 45.7,
+                  "movie_type": "TV Series",
+                  "movie_year": 2020,
+                  "movie_genre": [
+                    "Comedy",
+                    "Drama",
+                    "Rural Life"
+                  ],
+                  "movie_cast": [
+                    "Jitendra Kumar",
+                    "Raghubir Yadav",
+                    "Neena Gupta"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "UP Panchayat Holds Lucky Draw To Pick Husband For Woman",
+              "description": "When the girl was asked to choose one of the guys to get married to, she was confused and couldn't decide. So the panchayat held a lucky draw!",
+              "url": "https://www.storypick.com/up-panchayat-lucky-draw-husband/",
+              "publishedAt": "2021-03-06T06:15:01Z",
+              "source": "Storypick",
+              "query_used": "PANCHAYAT",
+              "is_relevant": false,
+              "ai_relevance": "NO",
+              "cosine_similarity": {
+                "similarity_score": 44.4,
+                "movie_title": "PANCHAYAT",
+                "movie_type": "TV Series",
+                "movie_year": 2020
+              },
+              "rejection_reason": "Moderate semantic similarity (44.4%)",
+              "embedding_relevance": [
+                {
+                  "movie_id": 3,
+                  "movie_title": "PANCHAYAT",
+                  "similarity_score": 0.4445,
+                  "relevance_percentage": 44.4,
+                  "movie_type": "TV Series",
+                  "movie_year": 2020,
+                  "movie_genre": [
+                    "Comedy",
+                    "Drama",
+                    "Rural Life"
+                  ],
+                  "movie_cast": [
+                    "Jitendra Kumar",
+                    "Raghubir Yadav",
+                    "Neena Gupta"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "UP Khap Panchayat Bans Men From Wearing Shorts",
+              "description": "A prominent khap panchayat in Uttar Pradesh's Muzaffarnagar has banned men from wearing shorts in public as it looks \"distasteful\".",
+              "url": "https://www.storypick.com/up-panchayat-bans-shorts-for-men/",
+              "publishedAt": "2020-10-31T12:39:18Z",
+              "source": "Storypick",
+              "query_used": "PANCHAYAT",
+              "is_relevant": false,
+              "ai_relevance": "NO",
+              "cosine_similarity": {
+                "similarity_score": 34.4,
+                "movie_title": "PANCHAYAT",
+                "movie_type": "TV Series",
+                "movie_year": 2020
+              },
+              "rejection_reason": "Moderate semantic similarity (34.4%)",
+              "embedding_relevance": [
+                {
+                  "movie_id": 3,
+                  "movie_title": "PANCHAYAT",
+                  "similarity_score": 0.3438,
+                  "relevance_percentage": 34.4,
+                  "movie_type": "TV Series",
+                  "movie_year": 2020,
+                  "movie_genre": [
+                    "Comedy",
+                    "Drama",
+                    "Rural Life"
+                  ],
+                  "movie_cast": [
+                    "Jitendra Kumar",
+                    "Raghubir Yadav",
+                    "Neena Gupta"
+                  ]
+                }
+              ]
+            }
+          ],
+          "total_found": 4,
+          "relevant_count": 1,
+          "rejected_count": 3
+        },
+        {
+          "query": "PANCHAYAT TV",
+          "relevant_articles": [],
+          "rejected_articles": [],
+          "total_found": 0,
+          "error": "No articles found"
+        }
+      ],
+      "summary": "News Search Results for 'PANCHAYAT TV Series'\n\n📰 Total Articles Found: 7\n✅ Relevant Articles: 1\n❌ Rejected Articles: 6\n\n✅ RELEVANT ARTICLES:\n  1. 'Panchayat' Leads, 'Heeramandi' Shines in Indian Streaming Mid-Year\n     Source: Variety | Published: 2024-07-18T07:44:15Z\n     Semantic Similarity: 65.7%\n\n❌ REJECTED ARTICLES:\n  1. UP Panchayat Offers ₹50K To 13 Rape Victim, Asks Her To Slap Accused\n     Source: Storypick | Published: 2021-06-30T11:18:38Z\n     Reason: Moderate semantic similarity (45.7%)\n     Semantic Similarity: 45.7%\n\n  2. UP Panchayat Holds Lucky Draw To Pick Husband For Woman\n     Source: Storypick | Published: 2021-03-06T06:15:01Z\n     Reason: Moderate semantic similarity (44.4%)\n     Semantic Similarity: 44.4%\n\n  3. UP Khap Panchayat Bans Men From Wearing Shorts\n     Source: Storypick | Published: 2020-10-31T12:39:18Z\n     Reason: Moderate semantic similarity (34.4%)\n     Semantic Similarity: 34.4%\n\n  4. UP Panchayat Offers ₹50K To 13 Rape Victim, Asks Her To Slap Accused\n     Source: Storypick | Published: 2021-06-30T11:18:38Z\n     Reason: Moderate semantic similarity (45.7%)\n     Semantic Similarity: 45.7%\n\n  5. UP Panchayat Holds Lucky Draw To Pick Husband For Woman\n     Source: Storypick | Published: 2021-03-06T06:15:01Z\n     Reason: Moderate semantic similarity (44.4%)\n     Semantic Similarity: 44.4%\n\n  6. UP Khap Panchayat Bans Men From Wearing Shorts\n     Source: Storypick | Published: 2020-10-31T12:39:18Z\n     Reason: Moderate semantic similarity (34.4%)\n     Semantic Similarity: 34.4%\n\n",
+      "ai_relevance": "Completed via Agent",
+      "embedding_relevance": "Available",
+      "timestamp": "2025-08-16T16:51:38.022976"
+    },
+    "timestamp": "2025-08-16T16:51:38.022987"
+  },
+  "movie_5": {
+    "data": {
+      "movie": {
+        "id": 5,
+        "title": "WEDNESDAY",
+        "year": 2022,
+        "type": "TV Series",
+        "description": "A live-action series following Wednesday Addams as she navigates her years as a student at Nevermore Academy, where she attempts to master her emerging psychic ability.",
+        "cast": [
+          "Jenna Ortega",
+          "Gwendoline Christie",
+          "Christina Ricci"
+        ],
+        "director": "Tim Burton",
+        "genre": [
+          "Comedy",
+          "Horror",
+          "Supernatural"
+        ],
+        "imdb_rating": 8.2,
+        "keywords": [
+          "Wednesday Addams",
+          "Nevermore Academy",
+          "psychic powers",
+          "supernatural",
+          "horror comedy"
+        ]
+      },
+      "query_used": "WEDNESDAY TV Series",
+      "optimized_queries": [
+        "WEDNESDAY TV Series",
+        "WEDNESDAY Review",
+        "WEDNESDAY Cast",
+        "WEDNESDAY Box Office",
+        "WEDNESDAY Trailer"
+      ],
+      "relevant_articles": [
+        {
+          "title": "‘Wednesday’ TV Series star Joy Sunday On Working With Tim Burton & Possible Season 2",
+          "description": "‘Wednesday’: Joy Sunday On Heeding The Siren's Call To Play Bianca, Working With Tim Burton & Possible Season 2",
+          "url": "https://deadline.com/2022/12/wednesday-joy-sunday-interview-season-1-spoilers-1235186332/",
+          "publishedAt": "2022-12-02T20:34:17Z",
+          "source": "Deadline",
+          "query_used": "WEDNESDAY TV Series",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": {
+            "similarity_score": 47.3,
+            "movie_title": "WEDNESDAY",
+            "movie_type": "TV Series",
+            "movie_year": 2022
+          },
+          "rejection_reason": null,
+          "embedding_relevance": [
+            {
+              "movie_id": 5,
+              "movie_title": "WEDNESDAY",
+              "similarity_score": 0.4734,
+              "relevance_percentage": 47.3,
+              "movie_type": "TV Series",
+              "movie_year": 2022,
+              "movie_genre": [
+                "Comedy",
+                "Horror",
+                "Supernatural"
+              ],
+              "movie_cast": [
+                "Jenna Ortega",
+                "Gwendoline Christie",
+                "Christina Ricci"
+              ]
+            },
+            {
+              "movie_id": 6,
+              "movie_title": "FRIDAY",
+              "similarity_score": 0.3147,
+              "relevance_percentage": 31.5,
+              "movie_type": "Movie",
+              "movie_year": 1995,
+              "movie_genre": [
+                "Comedy",
+                "Drama"
+              ],
+              "movie_cast": [
+                "Ice Cube",
+                "Chris Tucker",
+                "Nia Long"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Netflix’s split season strategy is ruining my favorite shows - and ‘Wednesday’ is the latest victim",
+          "description": "Why you should catch Superman on the small screen",
+          "url": "https://www.tomsguide.com/entertainment/netflix/netflixs-split-season-strategy-is-ruining-my-favorite-shows-and-wednesday-is-the-latest-victim",
+          "publishedAt": "2025-08-16T09:01:00Z",
+          "source": "Tom's Guide",
+          "query_used": "WEDNESDAY",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": {
+            "similarity_score": 31.9,
+            "movie_title": "WEDNESDAY",
+            "movie_type": "TV Series",
+            "movie_year": 2022
+          },
+          "rejection_reason": null,
+          "embedding_relevance": [
+            {
+              "movie_id": 5,
+              "movie_title": "WEDNESDAY",
+              "similarity_score": 0.3195,
+              "relevance_percentage": 31.9,
+              "movie_type": "TV Series",
+              "movie_year": 2022,
+              "movie_genre": [
+                "Comedy",
+                "Horror",
+                "Supernatural"
+              ],
+              "movie_cast": [
+                "Jenna Ortega",
+                "Gwendoline Christie",
+                "Christina Ricci"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Emma Myers Relaxes With ‘Lord of the Rings’ Music",
+          "description": "The actress, who plays Wednesday Addams’s werewolf bestie in “Wednesday,” on hiking in mossy forests, revenge stories and her love of cheetahs.",
+          "url": "https://www.nytimes.com/2025/08/16/arts/television/emma-myers-wednesday.html",
+          "publishedAt": "2025-08-16T09:00:04Z",
+          "source": "The New York Times",
+          "query_used": "WEDNESDAY",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": {
+            "similarity_score": 48.9,
+            "movie_title": "WEDNESDAY",
+            "movie_type": "TV Series",
+            "movie_year": 2022
+          },
+          "rejection_reason": null,
+          "embedding_relevance": [
+            {
+              "movie_id": 5,
+              "movie_title": "WEDNESDAY",
+              "similarity_score": 0.4889,
+              "relevance_percentage": 48.9,
+              "movie_type": "TV Series",
+              "movie_year": 2022,
+              "movie_genre": [
+                "Comedy",
+                "Horror",
+                "Supernatural"
+              ],
+              "movie_cast": [
+                "Jenna Ortega",
+                "Gwendoline Christie",
+                "Christina Ricci"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "How to Watch Dodgers vs Angels: Live Stream MLB, Ohtani Starting, Wednesday, TV Channel",
+          "description": "Shohei Ohtani and the Los Angeles Dodgers face the Los Angeles Angels on Wednesday in the third game of their series at Angel Stadium.",
+          "url": "https://www.newsweek.com/sports/mlb/how-watch-dodgers-vs-angels-live-stream-mlb-ohtani-starting-wednesday-tv-channel-2112570",
+          "publishedAt": "2025-08-14T00:30:01Z",
+          "source": "Newsweek",
+          "query_used": "WEDNESDAY TV",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": {
+            "similarity_score": 0,
+            "movie_title": "WEDNESDAY"
+          },
+          "rejection_reason": null,
+          "embedding_relevance": []
+        },
+        {
+          "title": "How to Watch Brewers vs Braves: Live Stream MLB, Wednesday, TV Channel",
+          "description": "Jose Quintana and the Milwaukee Brewers attempt to complete the sweep against Spencer Strider and the Atlanta Braves on Wednesday at Truist Park.",
+          "url": "https://www.newsweek.com/sports/mlb/how-watch-brewers-vs-braves-live-stream-mlb-wednesday-tv-channel-2109503",
+          "publishedAt": "2025-08-06T22:15:01Z",
+          "source": "Newsweek",
+          "query_used": "WEDNESDAY TV",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": {
+            "similarity_score": 0,
+            "movie_title": "WEDNESDAY"
+          },
+          "rejection_reason": null,
+          "embedding_relevance": []
+        }
+      ],
+      "rejected_articles": [
+        {
+          "title": "Pixel 10 phones are launching this week - here's 5 things I'm looking for at the Made by Google event",
+          "description": "Made by Google 2025 happens this Wednesday, and new Pixel phones will be the focus. These are the Pixel 10 features and rumors that have piqued my interest ahead of the new phones' launch.",
+          "url": "https://www.tomsguide.com/phones/google-pixel-phones/pixel-10-phones-are-launching-this-week-heres-5-things-im-looking-for-at-the-made-by-google-event",
+          "publishedAt": "2025-08-16T09:30:00Z",
+          "source": "Tom's Guide",
+          "query_used": "WEDNESDAY",
+          "is_relevant": false,
+          "ai_relevance": "NO",
+          "cosine_similarity": {
+            "similarity_score": 31.1,
+            "movie_title": "Movie 13",
+            "movie_type": "Unknown",
+            "movie_year": "Unknown"
+          },
+          "rejection_reason": "Moderate semantic similarity (31.1%)",
+          "embedding_relevance": [
+            {
+              "movie_id": 13,
+              "movie_title": "AIR",
+              "similarity_score": 0.3109,
+              "relevance_percentage": 31.1,
+              "movie_type": "Movie",
+              "movie_year": 2023,
+              "movie_genre": [
+                "Biography",
+                "Drama",
+                "Sports"
+              ],
+              "movie_cast": [
+                "Matt Damon",
+                "Ben Affleck",
+                "Jason Bateman"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "River City Market and Music draws music lovers to Post Falls",
+          "description": "The wind made the jingling of suncatchers sound like music Wednesday at the Sacred Geometry Gems booth at River City Market and Music. \r\n\r\n“It’ll put rainbows all over your house,” vendor Diana Wolf-Tipton said as Barbara Meservey and Kaye and Don Gonzales looked at the suncatchers and gems at her display.",
+          "url": "https://cdapress.com/news/2025/aug/16/river-city-market-and-music/",
+          "publishedAt": "2025-08-16T08:00:00Z",
+          "source": "Coeur d'Alene Press",
+          "query_used": "WEDNESDAY",
+          "is_relevant": false,
+          "ai_relevance": "NO",
+          "cosine_similarity": {
+            "similarity_score": 0,
+            "movie_title": "WEDNESDAY"
+          },
+          "rejection_reason": "Low semantic similarity (0%)",
+          "embedding_relevance": []
+        },
+        {
+          "title": "Chinese foreign minister Wang Yi to visit India from Monday, China's foreign ministry says",
+          "description": "Chinese foreign minister Wang Yi will visit India from Monday to Wednesday, China's foreign ministry said in a statement on Saturday, for talks about a disputed border in the Himalayas.",
+          "url": "https://www.reuters.com/world/china/chinese-foreign-minister-wang-yi-visit-india-monday-chinas-foreign-ministry-says-2025-08-16/",
+          "publishedAt": "2025-08-16T06:53:10Z",
+          "source": "Reuters",
+          "query_used": "WEDNESDAY",
+          "is_relevant": false,
+          "ai_relevance": "NO",
+          "cosine_similarity": {
+            "similarity_score": 0,
+            "movie_title": "WEDNESDAY"
+          },
+          "rejection_reason": "Low semantic similarity (0%)",
+          "embedding_relevance": []
+        }
+      ],
+      "total_relevant": 5,
+      "total_rejected": 3,
+      "queries_tried": [
+        {
+          "query": "WEDNESDAY TV Series",
+          "relevant_articles": [
+            {
+              "title": "‘Wednesday’ TV Series star Joy Sunday On Working With Tim Burton & Possible Season 2",
+              "description": "‘Wednesday’: Joy Sunday On Heeding The Siren's Call To Play Bianca, Working With Tim Burton & Possible Season 2",
+              "url": "https://deadline.com/2022/12/wednesday-joy-sunday-interview-season-1-spoilers-1235186332/",
+              "publishedAt": "2022-12-02T20:34:17Z",
+              "source": "Deadline",
+              "query_used": "WEDNESDAY TV Series",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 47.3,
+                "movie_title": "WEDNESDAY",
+                "movie_type": "TV Series",
+                "movie_year": 2022
+              },
+              "rejection_reason": null,
+              "embedding_relevance": [
+                {
+                  "movie_id": 5,
+                  "movie_title": "WEDNESDAY",
+                  "similarity_score": 0.4734,
+                  "relevance_percentage": 47.3,
+                  "movie_type": "TV Series",
+                  "movie_year": 2022,
+                  "movie_genre": [
+                    "Comedy",
+                    "Horror",
+                    "Supernatural"
+                  ],
+                  "movie_cast": [
+                    "Jenna Ortega",
+                    "Gwendoline Christie",
+                    "Christina Ricci"
+                  ]
+                },
+                {
+                  "movie_id": 6,
+                  "movie_title": "FRIDAY",
+                  "similarity_score": 0.3147,
+                  "relevance_percentage": 31.5,
+                  "movie_type": "Movie",
+                  "movie_year": 1995,
+                  "movie_genre": [
+                    "Comedy",
+                    "Drama"
+                  ],
+                  "movie_cast": [
+                    "Ice Cube",
+                    "Chris Tucker",
+                    "Nia Long"
+                  ]
+                }
+              ]
+            }
+          ],
+          "rejected_articles": [],
+          "total_found": 1,
+          "relevant_count": 1,
+          "rejected_count": 0
+        },
+        {
+          "query": "WEDNESDAY",
+          "relevant_articles": [
+            {
+              "title": "Netflix’s split season strategy is ruining my favorite shows - and ‘Wednesday’ is the latest victim",
+              "description": "Why you should catch Superman on the small screen",
+              "url": "https://www.tomsguide.com/entertainment/netflix/netflixs-split-season-strategy-is-ruining-my-favorite-shows-and-wednesday-is-the-latest-victim",
+              "publishedAt": "2025-08-16T09:01:00Z",
+              "source": "Tom's Guide",
+              "query_used": "WEDNESDAY",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 31.9,
+                "movie_title": "WEDNESDAY",
+                "movie_type": "TV Series",
+                "movie_year": 2022
+              },
+              "rejection_reason": null,
+              "embedding_relevance": [
+                {
+                  "movie_id": 5,
+                  "movie_title": "WEDNESDAY",
+                  "similarity_score": 0.3195,
+                  "relevance_percentage": 31.9,
+                  "movie_type": "TV Series",
+                  "movie_year": 2022,
+                  "movie_genre": [
+                    "Comedy",
+                    "Horror",
+                    "Supernatural"
+                  ],
+                  "movie_cast": [
+                    "Jenna Ortega",
+                    "Gwendoline Christie",
+                    "Christina Ricci"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Emma Myers Relaxes With ‘Lord of the Rings’ Music",
+              "description": "The actress, who plays Wednesday Addams’s werewolf bestie in “Wednesday,” on hiking in mossy forests, revenge stories and her love of cheetahs.",
+              "url": "https://www.nytimes.com/2025/08/16/arts/television/emma-myers-wednesday.html",
+              "publishedAt": "2025-08-16T09:00:04Z",
+              "source": "The New York Times",
+              "query_used": "WEDNESDAY",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 48.9,
+                "movie_title": "WEDNESDAY",
+                "movie_type": "TV Series",
+                "movie_year": 2022
+              },
+              "rejection_reason": null,
+              "embedding_relevance": [
+                {
+                  "movie_id": 5,
+                  "movie_title": "WEDNESDAY",
+                  "similarity_score": 0.4889,
+                  "relevance_percentage": 48.9,
+                  "movie_type": "TV Series",
+                  "movie_year": 2022,
+                  "movie_genre": [
+                    "Comedy",
+                    "Horror",
+                    "Supernatural"
+                  ],
+                  "movie_cast": [
+                    "Jenna Ortega",
+                    "Gwendoline Christie",
+                    "Christina Ricci"
+                  ]
+                }
+              ]
+            }
+          ],
+          "rejected_articles": [
+            {
+              "title": "Pixel 10 phones are launching this week - here's 5 things I'm looking for at the Made by Google event",
+              "description": "Made by Google 2025 happens this Wednesday, and new Pixel phones will be the focus. These are the Pixel 10 features and rumors that have piqued my interest ahead of the new phones' launch.",
+              "url": "https://www.tomsguide.com/phones/google-pixel-phones/pixel-10-phones-are-launching-this-week-heres-5-things-im-looking-for-at-the-made-by-google-event",
+              "publishedAt": "2025-08-16T09:30:00Z",
+              "source": "Tom's Guide",
+              "query_used": "WEDNESDAY",
+              "is_relevant": false,
+              "ai_relevance": "NO",
+              "cosine_similarity": {
+                "similarity_score": 31.1,
+                "movie_title": "Movie 13",
+                "movie_type": "Unknown",
+                "movie_year": "Unknown"
+              },
+              "rejection_reason": "Moderate semantic similarity (31.1%)",
+              "embedding_relevance": [
+                {
+                  "movie_id": 13,
+                  "movie_title": "AIR",
+                  "similarity_score": 0.3109,
+                  "relevance_percentage": 31.1,
+                  "movie_type": "Movie",
+                  "movie_year": 2023,
+                  "movie_genre": [
+                    "Biography",
+                    "Drama",
+                    "Sports"
+                  ],
+                  "movie_cast": [
+                    "Matt Damon",
+                    "Ben Affleck",
+                    "Jason Bateman"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "River City Market and Music draws music lovers to Post Falls",
+              "description": "The wind made the jingling of suncatchers sound like music Wednesday at the Sacred Geometry Gems booth at River City Market and Music. \r\n\r\n“It’ll put rainbows all over your house,” vendor Diana Wolf-Tipton said as Barbara Meservey and Kaye and Don Gonzales looked at the suncatchers and gems at her display.",
+              "url": "https://cdapress.com/news/2025/aug/16/river-city-market-and-music/",
+              "publishedAt": "2025-08-16T08:00:00Z",
+              "source": "Coeur d'Alene Press",
+              "query_used": "WEDNESDAY",
+              "is_relevant": false,
+              "ai_relevance": "NO",
+              "cosine_similarity": {
+                "similarity_score": 0,
+                "movie_title": "WEDNESDAY"
+              },
+              "rejection_reason": "Low semantic similarity (0%)",
+              "embedding_relevance": []
+            },
+            {
+              "title": "Chinese foreign minister Wang Yi to visit India from Monday, China's foreign ministry says",
+              "description": "Chinese foreign minister Wang Yi will visit India from Monday to Wednesday, China's foreign ministry said in a statement on Saturday, for talks about a disputed border in the Himalayas.",
+              "url": "https://www.reuters.com/world/china/chinese-foreign-minister-wang-yi-visit-india-monday-chinas-foreign-ministry-says-2025-08-16/",
+              "publishedAt": "2025-08-16T06:53:10Z",
+              "source": "Reuters",
+              "query_used": "WEDNESDAY",
+              "is_relevant": false,
+              "ai_relevance": "NO",
+              "cosine_similarity": {
+                "similarity_score": 0,
+                "movie_title": "WEDNESDAY"
+              },
+              "rejection_reason": "Low semantic similarity (0%)",
+              "embedding_relevance": []
+            }
+          ],
+          "total_found": 5,
+          "relevant_count": 2,
+          "rejected_count": 3
+        },
+        {
+          "query": "WEDNESDAY TV",
+          "relevant_articles": [
+            {
+              "title": "How to Watch Dodgers vs Angels: Live Stream MLB, Ohtani Starting, Wednesday, TV Channel",
+              "description": "Shohei Ohtani and the Los Angeles Dodgers face the Los Angeles Angels on Wednesday in the third game of their series at Angel Stadium.",
+              "url": "https://www.newsweek.com/sports/mlb/how-watch-dodgers-vs-angels-live-stream-mlb-ohtani-starting-wednesday-tv-channel-2112570",
+              "publishedAt": "2025-08-14T00:30:01Z",
+              "source": "Newsweek",
+              "query_used": "WEDNESDAY TV",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 0,
+                "movie_title": "WEDNESDAY"
+              },
+              "rejection_reason": null,
+              "embedding_relevance": []
+            },
+            {
+              "title": "How to Watch Brewers vs Braves: Live Stream MLB, Wednesday, TV Channel",
+              "description": "Jose Quintana and the Milwaukee Brewers attempt to complete the sweep against Spencer Strider and the Atlanta Braves on Wednesday at Truist Park.",
+              "url": "https://www.newsweek.com/sports/mlb/how-watch-brewers-vs-braves-live-stream-mlb-wednesday-tv-channel-2109503",
+              "publishedAt": "2025-08-06T22:15:01Z",
+              "source": "Newsweek",
+              "query_used": "WEDNESDAY TV",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 0,
+                "movie_title": "WEDNESDAY"
+              },
+              "rejection_reason": null,
+              "embedding_relevance": []
+            },
+            {
+              "title": "Anheuser-Busch CEO dodges questions about Dylan Mulvaney",
+              "description": "Anheuser-Busch’s US chief executive dodged multiple questions during a Wednesday TV interview about whether Bud Light’s ill-fated partnership with Dylan Mulvaney was a mistake.",
+              "url": "https://nypost.com/2023/06/28/anheuser-busch-ceo-dodges-questions-about-dylan-mulvaney/",
+              "publishedAt": "2023-06-28T15:48:05Z",
+              "source": "New York Post",
+              "query_used": "WEDNESDAY TV",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 0,
+                "movie_title": "WEDNESDAY"
+              },
+              "rejection_reason": null
+            },
+            {
+              "title": "‘Wednesday’ TV Series star Joy Sunday On Working With Tim Burton & Possible Season 2",
+              "description": "‘Wednesday’: Joy Sunday On Heeding The Siren's Call To Play Bianca, Working With Tim Burton & Possible Season 2",
+              "url": "https://deadline.com/2022/12/wednesday-joy-sunday-interview-season-1-spoilers-1235186332/",
+              "publishedAt": "2022-12-02T20:34:17Z",
+              "source": "Deadline",
+              "query_used": "WEDNESDAY TV",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 47.3,
+                "movie_title": "WEDNESDAY",
+                "movie_type": "TV Series",
+                "movie_year": 2022
+              },
+              "rejection_reason": null
+            },
+            {
+              "title": "ABC Tops Wednesday TV Ratings With Stanley Cup Final Opener",
+              "description": "ABC Tops Wednesday With Stanley Cup Final; 'The Price is Right' Special On CBS Brings In Most Viewers",
+              "url": "https://deadline.com/2022/06/stanley-cup-final-game-1-ratings-wednesday-abc-1235046893/",
+              "publishedAt": "2022-06-16T18:56:24Z",
+              "source": "Deadline",
+              "query_used": "WEDNESDAY TV",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 0,
+                "movie_title": "WEDNESDAY"
+              },
+              "rejection_reason": null
+            }
+          ],
+          "rejected_articles": [],
+          "total_found": 5,
+          "relevant_count": 5,
+          "rejected_count": 0
+        }
+      ],
+      "summary": "News Search Results for 'WEDNESDAY TV Series'\n\n📰 Total Articles Found: 8\n✅ Relevant Articles: 5\n❌ Rejected Articles: 3\n\n✅ RELEVANT ARTICLES:\n  1. ‘Wednesday’ TV Series star Joy Sunday On Working With Tim Burton & Possible Season 2\n     Source: Deadline | Published: 2022-12-02T20:34:17Z\n     Semantic Similarity: 47.3%\n\n  2. Netflix’s split season strategy is ruining my favorite shows - and ‘Wednesday’ is the latest victim\n     Source: Tom's Guide | Published: 2025-08-16T09:01:00Z\n     Semantic Similarity: 31.9%\n\n  3. Emma Myers Relaxes With ‘Lord of the Rings’ Music\n     Source: The New York Times | Published: 2025-08-16T09:00:04Z\n     Semantic Similarity: 48.9%\n\n  4. How to Watch Dodgers vs Angels: Live Stream MLB, Ohtani Starting, Wednesday, TV Channel\n     Source: Newsweek | Published: 2025-08-14T00:30:01Z\n     Semantic Similarity: 0%\n\n  5. How to Watch Brewers vs Braves: Live Stream MLB, Wednesday, TV Channel\n     Source: Newsweek | Published: 2025-08-06T22:15:01Z\n     Semantic Similarity: 0%\n\n❌ REJECTED ARTICLES:\n  1. Pixel 10 phones are launching this week - here's 5 things I'm looking for at the Made by Google event\n     Source: Tom's Guide | Published: 2025-08-16T09:30:00Z\n     Reason: Moderate semantic similarity (31.1%)\n     Semantic Similarity: 31.1%\n\n  2. River City Market and Music draws music lovers to Post Falls\n     Source: Coeur d'Alene Press | Published: 2025-08-16T08:00:00Z\n     Reason: Low semantic similarity (0%)\n     Semantic Similarity: 0%\n\n  3. Chinese foreign minister Wang Yi to visit India from Monday, China's foreign ministry says\n     Source: Reuters | Published: 2025-08-16T06:53:10Z\n     Reason: Low semantic similarity (0%)\n     Semantic Similarity: 0%\n\n",
+      "ai_relevance": "Completed via Agent",
+      "embedding_relevance": "Available",
+      "timestamp": "2025-08-16T16:54:18.170649"
+    },
+    "timestamp": "2025-08-16T16:54:18.170663"
+  },
+  "movie_34": {
+    "data": {
+      "movie": {
+        "id": 34,
+        "title": "Pulp Fiction",
+        "year": 1994,
+        "type": "Movie",
+        "description": "The lives of two mob hitmen, a boxer, a gangster and his wife, and a pair of diner bandits intertwine in four tales of violence and redemption.",
+        "cast": [
+          "John Travolta",
+          "Uma Thurman",
+          "Samuel L. Jackson"
+        ],
+        "director": "Quentin Tarantino",
+        "genre": [
+          "Crime",
+          "Drama"
+        ],
+        "imdb_rating": 8.9,
+        "keywords": [
+          "crime",
+          "violence",
+          "redemption",
+          "interconnected stories",
+          "cult classic"
+        ]
+      },
+      "query_used": "Pulp Fiction Movie",
+      "optimized_queries": [
+        "Pulp Fiction Movie",
+        "Pulp Fiction Review",
+        "Pulp Fiction Cast",
+        "Pulp Fiction Box Office",
+        "Pulp Fiction Trailer"
+      ],
+      "relevant_articles": [
+        {
+          "title": "Karan Soni, Jason Alexander, More Set For ‘Stealing Pulp Fiction’ Movie",
+          "description": "Jason Alexander, Cazzie David, Karan Soni and Jon Rudnitsky are among the leads for the indie heist comedy 'Stealing Pulp Fiction.'",
+          "url": "https://deadline.com/2023/03/karan-soni-jason-alexander-stealing-pulp-fiction-movie-1235277119/",
+          "publishedAt": "2023-03-02T19:44:57Z",
+          "source": "Deadline",
+          "query_used": "Pulp Fiction Movie",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": {
+            "similarity_score": 52.6,
+            "movie_title": "Pulp Fiction",
+            "movie_type": "Movie",
+            "movie_year": 1994
+          },
+          "rejection_reason": null,
+          "embedding_relevance": [
+            {
+              "movie_id": 34,
+              "movie_title": "Pulp Fiction",
+              "similarity_score": 0.5256,
+              "relevance_percentage": 52.6,
+              "movie_type": "Movie",
+              "movie_year": 1994,
+              "movie_genre": [
+                "Crime",
+                "Drama"
+              ],
+              "movie_cast": [
+                "John Travolta",
+                "Uma Thurman",
+                "Samuel L. Jackson"
+              ]
+            },
+            {
+              "movie_id": 25,
+              "movie_title": "POWER",
+              "similarity_score": 0.3615,
+              "relevance_percentage": 36.2,
+              "movie_type": "TV Series",
+              "movie_year": 2014,
+              "movie_genre": [
+                "Crime",
+                "Drama",
+                "Thriller"
+              ],
+              "movie_cast": [
+                "Omari Hardwick",
+                "Lela Loren",
+                "Naturi Naughton"
+              ]
+            },
+            {
+              "movie_id": 27,
+              "movie_title": "FAMILY",
+              "similarity_score": 0.35,
+              "relevance_percentage": 35.0,
+              "movie_type": "Movie",
+              "movie_year": 2020,
+              "movie_genre": [
+                "Comedy",
+                "Drama",
+                "Family"
+              ],
+              "movie_cast": [
+                "Julia Roberts",
+                "Lucas Hedges",
+                "Kathryn Hahn"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Judge tosses photographer's suit over 'Pulp Fiction' poster",
+          "description": "The photographer who shot the iconic \"Pulp Fiction\" movie poster waited too long to file his copyright infringement suit against Miramax, a judge has ruled in tossing out his claims.",
+          "url": "https://nypost.com/2021/11/29/judge-tosses-photographers-suit-over-pulp-fiction-poster/",
+          "publishedAt": "2021-11-29T20:49:30Z",
+          "source": "New York Post",
+          "query_used": "Pulp Fiction Movie",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": {
+            "similarity_score": 35.2,
+            "movie_title": "Pulp Fiction",
+            "movie_type": "Movie",
+            "movie_year": 1994
+          },
+          "rejection_reason": null,
+          "embedding_relevance": [
+            {
+              "movie_id": 34,
+              "movie_title": "Pulp Fiction",
+              "similarity_score": 0.3523,
+              "relevance_percentage": 35.2,
+              "movie_type": "Movie",
+              "movie_year": 1994,
+              "movie_genre": [
+                "Crime",
+                "Drama"
+              ],
+              "movie_cast": [
+                "John Travolta",
+                "Uma Thurman",
+                "Samuel L. Jackson"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Quentin Tarantino to auction off Pulp Fiction movie secrets as NFTs",
+          "description": "The legendary director is putting parts of the classic flick's original handwritten script on blockchain.",
+          "url": "https://www.cnet.com/news/quentin-tarantino-to-auction-off-pulp-fiction-secrets-as-nfts/",
+          "publishedAt": "2021-11-02T17:03:00Z",
+          "source": "CNET",
+          "query_used": "Pulp Fiction Movie",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": {
+            "similarity_score": 47.4,
+            "movie_title": "Pulp Fiction",
+            "movie_type": "Movie",
+            "movie_year": 1994
+          },
+          "rejection_reason": null,
+          "embedding_relevance": [
+            {
+              "movie_id": 34,
+              "movie_title": "Pulp Fiction",
+              "similarity_score": 0.4737,
+              "relevance_percentage": 47.4,
+              "movie_type": "Movie",
+              "movie_year": 1994,
+              "movie_genre": [
+                "Crime",
+                "Drama"
+              ],
+              "movie_cast": [
+                "John Travolta",
+                "Uma Thurman",
+                "Samuel L. Jackson"
+              ]
+            },
+            {
+              "movie_id": 26,
+              "movie_title": "MONEY",
+              "similarity_score": 0.3755,
+              "relevance_percentage": 37.6,
+              "movie_type": "Movie",
+              "movie_year": 2021,
+              "movie_genre": [
+                "Thriller",
+                "Drama",
+                "Crime"
+              ],
+              "movie_cast": [
+                "Christian Bale",
+                "Amy Adams",
+                "Steve Carell"
+              ]
+            },
+            {
+              "movie_id": 4,
+              "movie_title": "BLOW",
+              "similarity_score": 0.3246,
+              "relevance_percentage": 32.5,
+              "movie_type": "Movie",
+              "movie_year": 2001,
+              "movie_genre": [
+                "Biography",
+                "Crime",
+                "Drama"
+              ],
+              "movie_cast": [
+                "Johnny Depp",
+                "Penélope Cruz",
+                "Ray Liotta"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "5 new to Prime Video movies with 90% or higher on Rotten Tomatoes",
+          "description": "Several critically acclaimed movies just landed on Prime Video this August, like Ryan Coogler's 'Creed,' 'Pulp Fiction,' 'The Return of the Living Dead,' and more.",
+          "url": "https://www.tomsguide.com/entertainment/prime-video/5-new-to-prime-video-movies-with-90-or-higher-on-rotten-tomatoes-august-2025",
+          "publishedAt": "2025-08-06T04:01:00Z",
+          "source": "Tom's Guide",
+          "query_used": "Pulp Fiction",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": {
+            "similarity_score": 44.5,
+            "movie_title": "Pulp Fiction",
+            "movie_type": "Movie",
+            "movie_year": 1994
+          },
+          "rejection_reason": null,
+          "embedding_relevance": [
+            {
+              "movie_id": 34,
+              "movie_title": "Pulp Fiction",
+              "similarity_score": 0.4446,
+              "relevance_percentage": 44.5,
+              "movie_type": "Movie",
+              "movie_year": 1994,
+              "movie_genre": [
+                "Crime",
+                "Drama"
+              ],
+              "movie_cast": [
+                "John Travolta",
+                "Uma Thurman",
+                "Samuel L. Jackson"
+              ]
+            },
+            {
+              "movie_id": 1,
+              "movie_title": "DROP",
+              "similarity_score": 0.4082,
+              "relevance_percentage": 40.8,
+              "movie_type": "Movie",
+              "movie_year": 2023,
+              "movie_genre": [
+                "Thriller",
+                "Mystery",
+                "Psychological"
+              ],
+              "movie_cast": [
+                "Sarah Johnson",
+                "Michael Chen",
+                "Emma Rodriguez"
+              ]
+            },
+            {
+              "movie_id": 17,
+              "movie_title": "DEATH",
+              "similarity_score": 0.3966,
+              "relevance_percentage": 39.7,
+              "movie_type": "Movie",
+              "movie_year": 2018,
+              "movie_genre": [
+                "Drama",
+                "Philosophical",
+                "Mystery"
+              ],
+              "movie_cast": [
+                "Casey Affleck",
+                "Rooney Mara",
+                "Brad Pitt"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Lawrence Bender Reflects On Producing Tarantino's 'Pulp Fiction'",
+          "description": "Lawrence Bender reflects on producing Quentin Tarantino's 'Pulp Fiction' at a Variety 120 screening",
+          "url": "https://variety.com/2025/film/news/pulp-fiction-lawrence-bender-quentin-tarantino-1236478759/",
+          "publishedAt": "2025-08-05T19:10:17Z",
+          "source": "Variety",
+          "query_used": "Pulp Fiction",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": {
+            "similarity_score": 54.6,
+            "movie_title": "Pulp Fiction",
+            "movie_type": "Movie",
+            "movie_year": 1994
+          },
+          "rejection_reason": null,
+          "embedding_relevance": [
+            {
+              "movie_id": 34,
+              "movie_title": "Pulp Fiction",
+              "similarity_score": 0.5456,
+              "relevance_percentage": 54.6,
+              "movie_type": "Movie",
+              "movie_year": 1994,
+              "movie_genre": [
+                "Crime",
+                "Drama"
+              ],
+              "movie_cast": [
+                "John Travolta",
+                "Uma Thurman",
+                "Samuel L. Jackson"
+              ]
+            }
+          ]
+        }
+      ],
+      "rejected_articles": [],
+      "total_relevant": 5,
+      "total_rejected": 0,
+      "queries_tried": [
+        {
+          "query": "Pulp Fiction Movie",
+          "relevant_articles": [
+            {
+              "title": "Karan Soni, Jason Alexander, More Set For ‘Stealing Pulp Fiction’ Movie",
+              "description": "Jason Alexander, Cazzie David, Karan Soni and Jon Rudnitsky are among the leads for the indie heist comedy 'Stealing Pulp Fiction.'",
+              "url": "https://deadline.com/2023/03/karan-soni-jason-alexander-stealing-pulp-fiction-movie-1235277119/",
+              "publishedAt": "2023-03-02T19:44:57Z",
+              "source": "Deadline",
+              "query_used": "Pulp Fiction Movie",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 52.6,
+                "movie_title": "Pulp Fiction",
+                "movie_type": "Movie",
+                "movie_year": 1994
+              },
+              "rejection_reason": null,
+              "embedding_relevance": [
+                {
+                  "movie_id": 34,
+                  "movie_title": "Pulp Fiction",
+                  "similarity_score": 0.5256,
+                  "relevance_percentage": 52.6,
+                  "movie_type": "Movie",
+                  "movie_year": 1994,
+                  "movie_genre": [
+                    "Crime",
+                    "Drama"
+                  ],
+                  "movie_cast": [
+                    "John Travolta",
+                    "Uma Thurman",
+                    "Samuel L. Jackson"
+                  ]
+                },
+                {
+                  "movie_id": 25,
+                  "movie_title": "POWER",
+                  "similarity_score": 0.3615,
+                  "relevance_percentage": 36.2,
+                  "movie_type": "TV Series",
+                  "movie_year": 2014,
+                  "movie_genre": [
+                    "Crime",
+                    "Drama",
+                    "Thriller"
+                  ],
+                  "movie_cast": [
+                    "Omari Hardwick",
+                    "Lela Loren",
+                    "Naturi Naughton"
+                  ]
+                },
+                {
+                  "movie_id": 27,
+                  "movie_title": "FAMILY",
+                  "similarity_score": 0.35,
+                  "relevance_percentage": 35.0,
+                  "movie_type": "Movie",
+                  "movie_year": 2020,
+                  "movie_genre": [
+                    "Comedy",
+                    "Drama",
+                    "Family"
+                  ],
+                  "movie_cast": [
+                    "Julia Roberts",
+                    "Lucas Hedges",
+                    "Kathryn Hahn"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Judge tosses photographer's suit over 'Pulp Fiction' poster",
+              "description": "The photographer who shot the iconic \"Pulp Fiction\" movie poster waited too long to file his copyright infringement suit against Miramax, a judge has ruled in tossing out his claims.",
+              "url": "https://nypost.com/2021/11/29/judge-tosses-photographers-suit-over-pulp-fiction-poster/",
+              "publishedAt": "2021-11-29T20:49:30Z",
+              "source": "New York Post",
+              "query_used": "Pulp Fiction Movie",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 35.2,
+                "movie_title": "Pulp Fiction",
+                "movie_type": "Movie",
+                "movie_year": 1994
+              },
+              "rejection_reason": null,
+              "embedding_relevance": [
+                {
+                  "movie_id": 34,
+                  "movie_title": "Pulp Fiction",
+                  "similarity_score": 0.3523,
+                  "relevance_percentage": 35.2,
+                  "movie_type": "Movie",
+                  "movie_year": 1994,
+                  "movie_genre": [
+                    "Crime",
+                    "Drama"
+                  ],
+                  "movie_cast": [
+                    "John Travolta",
+                    "Uma Thurman",
+                    "Samuel L. Jackson"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Quentin Tarantino to auction off Pulp Fiction movie secrets as NFTs",
+              "description": "The legendary director is putting parts of the classic flick's original handwritten script on blockchain.",
+              "url": "https://www.cnet.com/news/quentin-tarantino-to-auction-off-pulp-fiction-secrets-as-nfts/",
+              "publishedAt": "2021-11-02T17:03:00Z",
+              "source": "CNET",
+              "query_used": "Pulp Fiction Movie",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 47.4,
+                "movie_title": "Pulp Fiction",
+                "movie_type": "Movie",
+                "movie_year": 1994
+              },
+              "rejection_reason": null,
+              "embedding_relevance": [
+                {
+                  "movie_id": 34,
+                  "movie_title": "Pulp Fiction",
+                  "similarity_score": 0.4737,
+                  "relevance_percentage": 47.4,
+                  "movie_type": "Movie",
+                  "movie_year": 1994,
+                  "movie_genre": [
+                    "Crime",
+                    "Drama"
+                  ],
+                  "movie_cast": [
+                    "John Travolta",
+                    "Uma Thurman",
+                    "Samuel L. Jackson"
+                  ]
+                },
+                {
+                  "movie_id": 26,
+                  "movie_title": "MONEY",
+                  "similarity_score": 0.3755,
+                  "relevance_percentage": 37.6,
+                  "movie_type": "Movie",
+                  "movie_year": 2021,
+                  "movie_genre": [
+                    "Thriller",
+                    "Drama",
+                    "Crime"
+                  ],
+                  "movie_cast": [
+                    "Christian Bale",
+                    "Amy Adams",
+                    "Steve Carell"
+                  ]
+                },
+                {
+                  "movie_id": 4,
+                  "movie_title": "BLOW",
+                  "similarity_score": 0.3246,
+                  "relevance_percentage": 32.5,
+                  "movie_type": "Movie",
+                  "movie_year": 2001,
+                  "movie_genre": [
+                    "Biography",
+                    "Crime",
+                    "Drama"
+                  ],
+                  "movie_cast": [
+                    "Johnny Depp",
+                    "Penélope Cruz",
+                    "Ray Liotta"
+                  ]
+                }
+              ]
+            }
+          ],
+          "rejected_articles": [],
+          "total_found": 3,
+          "relevant_count": 3,
+          "rejected_count": 0
+        },
+        {
+          "query": "Pulp Fiction",
+          "relevant_articles": [
+            {
+              "title": "5 new to Prime Video movies with 90% or higher on Rotten Tomatoes",
+              "description": "Several critically acclaimed movies just landed on Prime Video this August, like Ryan Coogler's 'Creed,' 'Pulp Fiction,' 'The Return of the Living Dead,' and more.",
+              "url": "https://www.tomsguide.com/entertainment/prime-video/5-new-to-prime-video-movies-with-90-or-higher-on-rotten-tomatoes-august-2025",
+              "publishedAt": "2025-08-06T04:01:00Z",
+              "source": "Tom's Guide",
+              "query_used": "Pulp Fiction",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 44.5,
+                "movie_title": "Pulp Fiction",
+                "movie_type": "Movie",
+                "movie_year": 1994
+              },
+              "rejection_reason": null,
+              "embedding_relevance": [
+                {
+                  "movie_id": 34,
+                  "movie_title": "Pulp Fiction",
+                  "similarity_score": 0.4446,
+                  "relevance_percentage": 44.5,
+                  "movie_type": "Movie",
+                  "movie_year": 1994,
+                  "movie_genre": [
+                    "Crime",
+                    "Drama"
+                  ],
+                  "movie_cast": [
+                    "John Travolta",
+                    "Uma Thurman",
+                    "Samuel L. Jackson"
+                  ]
+                },
+                {
+                  "movie_id": 1,
+                  "movie_title": "DROP",
+                  "similarity_score": 0.4082,
+                  "relevance_percentage": 40.8,
+                  "movie_type": "Movie",
+                  "movie_year": 2023,
+                  "movie_genre": [
+                    "Thriller",
+                    "Mystery",
+                    "Psychological"
+                  ],
+                  "movie_cast": [
+                    "Sarah Johnson",
+                    "Michael Chen",
+                    "Emma Rodriguez"
+                  ]
+                },
+                {
+                  "movie_id": 17,
+                  "movie_title": "DEATH",
+                  "similarity_score": 0.3966,
+                  "relevance_percentage": 39.7,
+                  "movie_type": "Movie",
+                  "movie_year": 2018,
+                  "movie_genre": [
+                    "Drama",
+                    "Philosophical",
+                    "Mystery"
+                  ],
+                  "movie_cast": [
+                    "Casey Affleck",
+                    "Rooney Mara",
+                    "Brad Pitt"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Lawrence Bender Reflects On Producing Tarantino's 'Pulp Fiction'",
+              "description": "Lawrence Bender reflects on producing Quentin Tarantino's 'Pulp Fiction' at a Variety 120 screening",
+              "url": "https://variety.com/2025/film/news/pulp-fiction-lawrence-bender-quentin-tarantino-1236478759/",
+              "publishedAt": "2025-08-05T19:10:17Z",
+              "source": "Variety",
+              "query_used": "Pulp Fiction",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 54.6,
+                "movie_title": "Pulp Fiction",
+                "movie_type": "Movie",
+                "movie_year": 1994
+              },
+              "rejection_reason": null,
+              "embedding_relevance": [
+                {
+                  "movie_id": 34,
+                  "movie_title": "Pulp Fiction",
+                  "similarity_score": 0.5456,
+                  "relevance_percentage": 54.6,
+                  "movie_type": "Movie",
+                  "movie_year": 1994,
+                  "movie_genre": [
+                    "Crime",
+                    "Drama"
+                  ],
+                  "movie_cast": [
+                    "John Travolta",
+                    "Uma Thurman",
+                    "Samuel L. Jackson"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "A Malformed Heist Comedy",
+              "description": "'Stealing Pulp Fiction' turns a streamlined heist saga into a series of scattered gestures and homages.",
+              "url": "https://variety.com/2025/film/reviews/stealing-pulp-fiction-review-1236439671/",
+              "publishedAt": "2025-06-26T00:18:21Z",
+              "source": "Variety",
+              "query_used": "Pulp Fiction",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 50.8,
+                "movie_title": "Pulp Fiction",
+                "movie_type": "Movie",
+                "movie_year": 1994
+              },
+              "rejection_reason": null
+            },
+            {
+              "title": "Quentin Tarantino’s right-hand man says the best financial advice the director gave him is straight from Warren Buffett’s playbook",
+              "description": "“Don’t buy a house as soon as you’re successful,” the “Pulp Fiction” legend told director Eli Roth. “You basically become an employee of your house.”",
+              "url": "https://fortune.com/article/quentin-tarantinos-right-hand-man-on-the-best-financial-advice-the-director-gave-him-and-it-aligns-with-warren-buffett-and-bill-gates/",
+              "publishedAt": "2025-05-28T10:32:00Z",
+              "source": "Fortune",
+              "query_used": "Pulp Fiction",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 38.4,
+                "movie_title": "Pulp Fiction",
+                "movie_type": "Movie",
+                "movie_year": 1994
+              },
+              "rejection_reason": null
+            },
+            {
+              "title": "Rosanna Arquette, Ashton Sanders Join 'Corporate Retreat'",
+              "description": "'Pulp Fiction' star Rosanna Arquette and 'Moonlight' breakout Ashton Sanders have joined the cast of 'Corporate Retreat,' an upcoming horror-thriller.",
+              "url": "https://variety.com/2025/film/news/rosanna-arquette-ashton-sanders-cast-corporate-retreat-1236361284/",
+              "publishedAt": "2025-04-07T14:19:58Z",
+              "source": "Variety",
+              "query_used": "Pulp Fiction",
+              "is_relevant": true,
+              "ai_relevance": "YES",
+              "cosine_similarity": {
+                "similarity_score": 32.3,
+                "movie_title": "Movie 9",
+                "movie_type": "Unknown",
+                "movie_year": "Unknown"
+              },
+              "rejection_reason": null
+            }
+          ],
+          "rejected_articles": [],
+          "total_found": 5,
+          "relevant_count": 5,
+          "rejected_count": 0
+        }
+      ],
+      "summary": "News Search Results for 'Pulp Fiction Movie'\n\n📰 Total Articles Found: 5\n✅ Relevant Articles: 5\n❌ Rejected Articles: 0\n\n✅ RELEVANT ARTICLES:\n  1. Karan Soni, Jason Alexander, More Set For ‘Stealing Pulp Fiction’ Movie\n     Source: Deadline | Published: 2023-03-02T19:44:57Z\n     Semantic Similarity: 52.6%\n\n  2. Judge tosses photographer's suit over 'Pulp Fiction' poster\n     Source: New York Post | Published: 2021-11-29T20:49:30Z\n     Semantic Similarity: 35.2%\n\n  3. Quentin Tarantino to auction off Pulp Fiction movie secrets as NFTs\n     Source: CNET | Published: 2021-11-02T17:03:00Z\n     Semantic Similarity: 47.4%\n\n  4. 5 new to Prime Video movies with 90% or higher on Rotten Tomatoes\n     Source: Tom's Guide | Published: 2025-08-06T04:01:00Z\n     Semantic Similarity: 44.5%\n\n  5. Lawrence Bender Reflects On Producing Tarantino's 'Pulp Fiction'\n     Source: Variety | Published: 2025-08-05T19:10:17Z\n     Semantic Similarity: 54.6%\n\n",
+      "ai_relevance": "Completed via Agent",
+      "embedding_relevance": "Available",
+      "timestamp": "2025-08-16T16:58:36.437554"
+    },
+    "timestamp": "2025-08-16T16:58:36.437573"
+  }
+}

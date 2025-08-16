@@ -1,134 +1,91 @@
-# News Agent Improvements
+# News Ingestor Improvements
 
-## Issues Fixed
+## Recent Updates
 
-### 1. Agent Not Providing Final Output
-**Problem**: The agent was stopping after checking relevance but not providing structured final results to the UI.
+### 1. News Segregation into Accepted and Rejected Tabs
+- **Before**: News results were displayed in a single list with only a summary message
+- **After**: News articles are now properly segregated into two distinct tabs:
+  - ✅ **Relevant Articles Tab**: Shows articles that passed AI relevance checking
+  - ❌ **Rejected Articles Tab**: Shows articles that were rejected with rejection reasons
 
-**Solution**: 
-- Replaced the LangChain agent with a custom implementation that directly processes articles
-- Added structured output format with `relevant_articles`, `queries_tried`, and `summary`
-- Implemented proper article processing and relevance checking
+### 2. Collapsible Summary Message
+- **Before**: Summary was always visible and took up screen space
+- **After**: Summary is now displayed in a collapsible accordion section:
+  - Summary is collapsed by default (closed tab)
+  - Users can click to expand and view the full AI summary
+  - Saves screen space while keeping information accessible
 
-### 2. Article Details Not Being Fetched Properly
-**Problem**: The `check_relevance` function expected a `query` field that wasn't being passed correctly.
+### 3. Result Persistence and Caching
+- **Before**: Results were only stored in memory and lost on app restart
+- **After**: Results are now persistently stored:
+  - **File Storage**: Results are saved to `news_results.json` file
+  - **Smart Caching**: Results are cached for 1 hour to avoid unnecessary API calls
+  - **Previous Results**: When users click on a movie, previous results are shown immediately
+  - **Refresh Option**: Users can click "Refresh News" to get fresh results and update stored data
 
-**Solution**:
-- Updated `fetch_news` function to include `query` field in each article
-- Fixed data flow between news fetching and relevance checking
-- Ensured proper JSON structure for article data
+### 4. Enhanced Movie Detail Page
+- **Before**: Basic movie detail page with minimal information
+- **After**: Comprehensive movie detail page with:
+  - Complete movie information display
+  - News analysis button to view results
+  - Quick stats and keyword display
+  - Modal-based news results viewing
 
-### 3. Agent Stopping Without Fallback
-**Problem**: When no articles were found, the agent would stop instead of trying alternative search queries.
+## Technical Implementation
 
-**Solution**:
-- Implemented intelligent fallback query generation
-- Added automatic retry with different search terms
-- Created fallback strategies:
-  - Remove common words like "movie", "film", "show"
-  - Use shorter, focused terms
-  - Try different word combinations
+### Backend Changes
+- Added result persistence functions (`load_stored_results()`, `save_results_to_file()`)
+- Modified news endpoints to handle refresh parameter
+- Enhanced result structure to include both relevant and rejected articles
+- Added proper error handling and logging
 
-## New Features
+### Frontend Changes
+- Updated UI to show separate tabs for relevant/rejected articles
+- Implemented collapsible summary using Bootstrap accordion
+- Added refresh functionality for news updates
+- Enhanced styling for better visual hierarchy
+- Improved article card display with color-coded borders
 
-### Fallback Query System
-```python
-def _generate_fallback_queries(topic: str) -> List[str]:
-    # Generates alternative search queries when main query fails
-    # Examples: "Fight Club Movie" -> ["Fight Club", "Fight", "Fight Club movie"]
-```
-
-### Structured Output Format
-```python
+### Data Structure
+```json
 {
-    "topic": "Fight Club Movie",
-    "relevant_articles": [...],  # List of relevant articles
-    "queries_tried": [...],      # All queries attempted
-    "total_relevant": 5,         # Count of relevant articles
-    "summary": "...",            # Human-readable summary
-    "ai_relevance": "Completed",
-    "embedding_relevance": "Available"
+  "movie": {...},
+  "relevant_articles": [...],
+  "rejected_articles": [...],
+  "summary": "AI-generated summary",
+  "queries_tried": [...],
+  "timestamp": "2024-01-01T00:00:00"
 }
 ```
 
-### Enhanced UI Features
-- Loading indicators during news search
-- Display of search queries tried with success/failure status
-- Article summaries and metadata
-- Custom news search for any topic
-- Better error handling and retry mechanisms
+## User Experience Improvements
 
-## Technical Improvements
+1. **Better Organization**: News articles are clearly separated by relevance
+2. **Space Efficiency**: Summary is hidden by default but easily accessible
+3. **Faster Loading**: Previous results load instantly from cache
+4. **Fresh Data**: Easy refresh option for updated news
+5. **Visual Clarity**: Color-coded article cards and improved tab design
 
-### 1. Direct Article Processing
-- Bypassed LangChain agent complexity for more reliable results
-- Direct control over the news ingestion workflow
-- Better error handling and logging
+## File Structure
+- `news_results.json` - Persistent storage for all news results
+- `src/main.py` - Enhanced with persistence and caching
+- `templates/movie_detail.html` - New comprehensive movie detail page
+- `templates/index.html` - Updated with collapsible summary and better tabs
+- `templates/base.html` - Enhanced styling for accordions and article cards
 
-### 2. Intelligent Query Optimization
-- Automatic query cleaning and optimization
-- Fallback query generation based on topic analysis
-- Query success tracking and reporting
+## Usage Instructions
 
-### 3. Enhanced Data Flow
-- Proper data structure throughout the pipeline
-- Better integration between news fetching and relevance checking
-- Improved error handling and fallback mechanisms
-
-## Usage Examples
-
-### Basic Movie News Search
-```python
-from src.agents.news_agent import run_news_ingestion_with_embeddings
-
-result = run_news_ingestion_with_embeddings("Fight Club Movie")
-print(f"Found {result['total_relevant']} relevant articles")
-```
-
-### Custom Topic Search
-```python
-# Via API endpoint
-POST /api/news/custom
-{
-    "topic": "Artificial Intelligence"
-}
-```
-
-## Testing
-
-Run the test script to verify improvements:
-```bash
-python test_improved_agent.py
-```
-
-This will test:
-- Main query success
-- Fallback query generation
-- Error handling
-- Structured output format
-
-## Configuration
-
-### Environment Variables
-- `GNEWS_API_KEY`: Required for news fetching
-- `GROQ_API_KEY`: Required for relevance checking
-
-### Constants
-- `MAX_RELEVANT_ARTICLES`: Maximum articles to return (default: 5)
-- `MAX_TOOL_CALLS`: Maximum API calls (increased to 10 for fallbacks)
+1. **View Movie News**: Click on any movie to see its detail page
+2. **View News Analysis**: Click "View News Analysis" button on movie detail page
+3. **Expand Summary**: Click on "AI Summary (Click to expand)" to view full summary
+4. **Switch Tabs**: Use the Relevant/Rejected tabs to view different article categories
+5. **Refresh News**: Click "Refresh News" button to get fresh results
+6. **Previous Results**: Results are automatically cached and shown immediately on subsequent visits
 
 ## Benefits
 
-1. **Reliability**: Agent now provides consistent, structured output
-2. **Fallback Support**: Automatic retry with alternative search terms
-3. **Better UX**: Loading indicators, summaries, and detailed results
-4. **Debugging**: Clear visibility into what queries were tried
-5. **Performance**: More efficient processing without agent overhead
-
-## Future Enhancements
-
-1. **Query Learning**: Remember successful queries for future searches
-2. **Semantic Search**: Use embeddings for better query matching
-3. **Rate Limiting**: Implement smart API call scheduling
-4. **Caching**: Cache successful results to reduce API calls
-5. **Analytics**: Track query success rates and user preferences 
+- **Improved User Experience**: Better organized information display
+- **Performance**: Faster loading with cached results
+- **Data Persistence**: No loss of results on app restart
+- **Accessibility**: Clear visual hierarchy and intuitive navigation
+- **Maintainability**: Better code structure and error handling 

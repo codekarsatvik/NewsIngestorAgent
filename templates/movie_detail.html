@@ -1,6 +1,303 @@
 {% extends "base.html" %}
 {% block title %}{{ movie.title }} - News Ingestor{% endblock %}
 {% block content %}
-<h1>{{ movie.title }}</h1>
-<p>Movie detail page coming soon...</p>
+<div class="row">
+    <div class="col-md-8">
+        <h1>{{ movie.title }} ({{ movie.year }})</h1>
+        <p class="lead">{{ movie.description }}</p>
+        
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <h5>Movie Details</h5>
+                <ul class="list-unstyled">
+                    <li><strong>Type:</strong> {{ movie.type }}</li>
+                    <li><strong>Genre:</strong> {{ movie.genre|join(', ') }}</li>
+                    <li><strong>Director:</strong> {{ movie.director or 'Unknown' }}</li>
+                    <li><strong>Cast:</strong> {{ movie.cast|slice(0, 3)|join(', ') }}</li>
+                    <li><strong>IMDB Rating:</strong> {{ movie.imdb_rating or 'N/A' }}</li>
+                    <li><strong>Keywords:</strong> {{ movie.keywords|join(', ') }}</li>
+                </ul>
+            </div>
+            <div class="col-md-6">
+                <h5>News Analysis</h5>
+                <p>Click the button below to view news analysis for this movie:</p>
+                <button class="btn btn-primary btn-lg" onclick="viewMovieNews({{ movie.id }})">
+                    <i class="fas fa-newspaper"></i> View News Analysis
+                </button>
+                <div class="mt-3">
+                    <small class="text-muted">
+                        <i class="fas fa-info-circle"></i> 
+                        This will show relevant and rejected news articles with AI analysis
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-chart-bar"></i> Quick Stats</h6>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-6">
+                        <h4 class="text-primary">{{ movie.year }}</h4>
+                        <small class="text-muted">Release Year</small>
+                    </div>
+                    <div class="col-6">
+                        <h4 class="text-success">{{ movie.genre|length }}</h4>
+                        <small class="text-muted">Genres</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-3">
+            <div class="card-header">
+                <h6 class="mb-0"><i class="fas fa-tags"></i> Keywords</h6>
+            </div>
+            <div class="card-body">
+                <div class="d-flex flex-wrap gap-1">
+                    {% for keyword in movie.keywords %}
+                    <span class="badge bg-secondary">{{ keyword }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- News Results Modal -->
+<div class="modal fade" id="newsModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="newsModalTitle">News Analysis for {{ movie.title }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="newsModalBody">
+                <!-- News content will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function viewMovieNews(movieId) {
+    const modal = new bootstrap.Modal(document.getElementById('newsModal'));
+    modal.show();
+    
+    // Load news data
+    loadMovieNews(movieId);
+}
+
+function loadMovieNews(movieId) {
+    const modalBody = document.getElementById('newsModalBody');
+    
+    // Show loading state
+    modalBody.innerHTML = `
+        <div class="text-center">
+            <div class="spinner-border" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2">Loading news analysis...</p>
+        </div>
+    `;
+    
+    // Fetch news data
+    fetch(`/api/news/${movieId}`)
+        .then(response => response.json())
+        .then(newsData => {
+            displayNewsResults(newsData);
+        })
+        .catch(error => {
+            console.error('Error loading news:', error);
+            modalBody.innerHTML = `
+                <div class="alert alert-danger">
+                    <h5>Error Loading News</h5>
+                    <p>Failed to load news analysis. Please try again.</p>
+                    <button class="btn btn-primary" onclick="loadMovieNews(${movieId})">
+                        <i class="fas fa-redo"></i> Retry
+                    </button>
+                </div>
+            `;
+        });
+}
+
+function displayNewsResults(newsData) {
+    const modalBody = document.getElementById('newsModalBody');
+    
+    let content = `
+        <div class="row mb-3">
+            <div class="col-12">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h6>Search Query Used: <span class="badge bg-primary">${newsData.query_used || 'Unknown'}</span></h6>
+                    <button class="btn btn-outline-primary btn-sm" onclick="refreshNews(${newsData.movie.id})">
+                        <i class="fas fa-sync"></i> Refresh News
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Summary Section (Collapsible) -->
+        ${newsData.summary ? `
+        <div class="accordion mb-4" id="summaryAccordion">
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="summaryHeader">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#summaryCollapse">
+                        <i class="fas fa-info-circle"></i> AI Summary (Click to expand)
+                    </button>
+                </h2>
+                <div id="summaryCollapse" class="accordion-collapse collapse" data-bs-parent="#summaryAccordion">
+                    <div class="accordion-body">
+                        <pre style="white-space: pre-wrap; font-size: 0.9em;">${newsData.summary}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+        ` : ''}
+        
+        <!-- Queries Tried Section -->
+        ${newsData.queries_tried && newsData.queries_tried.length > 0 ? `
+        <div class="mb-3">
+            <h6><i class="fas fa-search"></i> Search Queries Tried:</h6>
+            <div class="d-flex flex-wrap gap-2">
+                ${newsData.queries_tried.map(queryInfo => `
+                    <span class="badge ${queryInfo.relevant_count > 0 ? 'bg-success' : 'bg-secondary'}">
+                        ${queryInfo.query} (${queryInfo.relevant_count || 0} relevant, ${queryInfo.rejected_count || 0} rejected)
+                    </span>
+                `).join('')}
+            </div>
+        </div>
+        ` : ''}
+        
+        <!-- Tab Navigation -->
+        <ul class="nav nav-tabs" id="newsTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="relevant-tab" data-bs-toggle="tab" data-bs-target="#relevant" type="button" role="tab">
+                    ✅ Relevant Articles (${newsData.relevant_articles ? newsData.relevant_articles.length : 0})
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="rejected-tab" data-bs-toggle="tab" data-bs-target="#rejected" type="button" role="tab">
+                    ❌ Rejected Articles (${newsData.rejected_articles ? newsData.rejected_articles.length : 0})
+                </button>
+            </li>
+        </ul>
+        
+        <!-- Tab Content -->
+        <div class="tab-content" id="newsTabContent">
+            <!-- Relevant Articles Tab -->
+            <div class="tab-pane fade show active" id="relevant" role="tabpanel">
+                ${displayArticlesList(newsData.relevant_articles || [], 'relevant')}
+            </div>
+            
+            <!-- Rejected Articles Tab -->
+            <div class="tab-pane fade" id="rejected" role="tabpanel">
+                ${displayArticlesList(newsData.rejected_articles || [], 'rejected')}
+            </div>
+        </div>
+    `;
+    
+    modalBody.innerHTML = content;
+}
+
+function displayArticlesList(articles, type) {
+    if (!articles || articles.length === 0) {
+        return `<div class="alert alert-info mt-3">No ${type} articles found.</div>`;
+    }
+    
+    let content = '';
+    
+    articles.forEach((article, index) => {
+        const isRelevant = type === 'relevant';
+        const badgeClass = isRelevant ? 'bg-success' : 'bg-danger';
+        const badgeText = isRelevant ? 'Relevant' : 'Rejected';
+        
+        content += `
+            <div class="card mb-3 mt-3 article-card ${type}">
+                <div class="card-body">
+                    <h6 class="card-title">${article.title || 'Article ' + (index + 1)}</h6>
+                    <p class="card-text">${article.description || article.content || 'No content available'}</p>
+                    
+                    <div class="row mb-2">
+                        <div class="col-md-6">
+                            <small class="text-muted">
+                                <i class="fas fa-newspaper"></i> Source: ${article.source || 'Unknown'}
+                            </small>
+                        </div>
+                        <div class="col-md-6">
+                            <small class="text-muted">
+                                <i class="fas fa-calendar"></i> Published: ${article.publishedAt || 'Unknown date'}
+                            </small>
+                        </div>
+                    </div>
+                    
+                    ${article.url ? `
+                    <div class="mb-2">
+                        <a href="${article.url}" target="_blank" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-external-link-alt"></i> Read Full Article
+                        </a>
+                    </div>
+                    ` : ''}
+                    
+                    <!-- AI Relevance -->
+                    <div class="mb-2">
+                        <span class="badge ${badgeClass}">AI: ${article.ai_relevance || 'Unknown'}</span>
+                        <span class="badge bg-info">Query: ${article.query_used || 'Unknown'}</span>
+                    </div>
+                    
+                    <!-- Cosine Similarity -->
+                    ${article.cosine_similarity && !article.cosine_similarity.error ? `
+                    <div class="mb-2">
+                        <span class="badge bg-warning">
+                            <i class="fas fa-brain"></i> Semantic Similarity: ${article.cosine_similarity.similarity_score}%
+                        </span>
+                        <small class="text-muted d-block">
+                            Movie: ${article.cosine_similarity.movie_title} (${article.cosine_similarity.movie_year || 'N/A'})
+                        </small>
+                    </div>
+                    ` : ''}
+                    
+                    <!-- Rejection Reason for rejected articles -->
+                    ${!isRelevant && article.rejection_reason ? `
+                    <div class="alert alert-warning mt-2 mb-0">
+                        <strong>Rejection Reason:</strong> ${article.rejection_reason}
+                    </div>
+                    ` : ''}
+                    
+                    <!-- Embedding Relevance (if available) -->
+                    ${article.embedding_relevance ? `
+                    <div class="mt-3">
+                        <h6><i class="fas fa-brain"></i> Embedding Relevance Results:</h6>
+                        ${article.embedding_relevance.map(match => `
+                            <div class="embedding-result p-2 mb-2 rounded">
+                                <strong>${match.movie_title}</strong>: ${match.relevance_percentage}% relevant
+                                <br><small>Type: ${match.movie_type} | Year: ${match.movie_year}</small>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ` : ''}
+                </div>
+            </div>
+        `;
+    });
+    
+    return content;
+}
+
+function refreshNews(movieId) {
+    // Clear cache and reload
+    fetch(`/api/news/${movieId}?refresh=true`)
+        .then(response => response.json())
+        .then(newsData => {
+            // Reload news with fresh data
+            displayNewsResults(newsData);
+        })
+        .catch(error => console.error('Error refreshing news:', error));
+}
+</script>
 {% endblock %}
