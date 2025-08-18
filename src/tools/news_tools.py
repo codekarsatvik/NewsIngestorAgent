@@ -9,23 +9,19 @@ import requests
 from typing import List, Dict, Any
 from dotenv import load_dotenv
 
-# LangChain imports
-from langchain_groq import ChatGroq
-from langchain.schema import HumanMessage
+# Local imports
+from src.utils.llm_provider import LLMFactory
 
 # Load environment variables
 load_dotenv()
 
 # Configuration constants
 GNEWS_API_KEY = os.getenv("GNEWS_API_KEY")
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 MAX_ARTICLES_PER_QUERY = 5
 
 # Validate required environment variables
 if not GNEWS_API_KEY:
     raise ValueError("GNEWS_API_KEY not found in environment variables")
-if not GROQ_API_KEY:
-    raise ValueError("GROQ_API_KEY not found in environment variables")
 
 
 def fetch_news(query: str) -> str:
@@ -313,30 +309,24 @@ def check_relevance(article_text: str) -> str:
             Only respond with YES or NO.
             """
         
-        # Use the LLM to check relevance
-        llm = ChatGroq(
-            model="llama3-8b-8192",
-            temperature=0.1,  # Low temperature for consistent YES/NO responses
-            api_key=GROQ_API_KEY
-        )
+        # Use the LLM provider to check relevance
+        llm_provider = LLMFactory.create_provider()
         
-        # Get LLM response
-        response = llm.invoke([HumanMessage(content=prompt)])
+        if not llm_provider.is_available():
+            return "NO"  # Fallback if no LLM is available
         
-        # Extract and clean the response
-        response_text = response.content.strip().upper()
+        # Check relevance using the LLM provider
+        relevance_result = llm_provider.check_relevance(title, description, movie_metadata)
         
-        # Parse YES/NO from response
-        if "YES" in response_text:
+        if "error" in relevance_result:
+            print(f"LLM error: {relevance_result['error']}")
+            return "NO"  # Fallback on error
+        
+        # Return YES/NO based on LLM response
+        if relevance_result.get("is_relevant", False):
             return "YES"
-        elif "NO" in response_text:
-            return "NO"
         else:
-            # Fallback: try to infer from response
-            if any(word in response_text for word in ["RELEVANT", "RELATED", "CONNECTED"]):
-                return "YES"
-            else:
-                return "NO"
+            return "NO"
                 
     except json.JSONDecodeError:
         return "NO"  # If we can't parse the article, assume not relevant

@@ -19,6 +19,7 @@ try:
     from src.agents.news_agent import run_news_ingestion_with_embeddings
     from src.utils.embedding_checker import EmbeddingRelevanceChecker, create_movie_embeddings_from_file
     from src.utils.movie_selector import MovieSelector
+    from src.utils.llm_provider import LLMFactory
     IMPORTS_AVAILABLE = True
 except ImportError as e:
     print(f"⚠️  Import error: {e}")
@@ -189,17 +190,10 @@ def get_movie_news(movie_id):
             return jsonify(cached_result['data'])
     
     try:
-        print(f"🔄 Fetching fresh news for movie {movie_id}")
-        
-        # Generate optimized queries
-        selector = MovieSelector()
-        optimized_queries = selector.get_gnews_optimized_queries(movie)
-        
-        # Use the first query for now (can be enhanced to try multiple queries)
-        primary_query = optimized_queries[0] if optimized_queries else movie['title']
-        
+        print(f"🔄 Fetching fresh news for movie {movie['title']}")
+
         # Run news ingestion
-        result = run_news_ingestion_with_embeddings(primary_query, movie_embeddings, movie_metadata)
+        result = run_news_ingestion_with_embeddings(movie, movie_embeddings, movie_metadata)
 
         print("Result" ,result)
         
@@ -232,8 +226,7 @@ def get_movie_news(movie_id):
         # Prepare final result
         final_result = {
             'movie': movie,
-            'query_used': primary_query,
-            'optimized_queries': optimized_queries,
+            'query_used': movie.get('title'),
             'relevant_articles': relevant_articles,
             'rejected_articles': rejected_articles,
             'total_relevant': len(relevant_articles),
@@ -266,66 +259,6 @@ def get_movie_news(movie_id):
         }), 500
 
 
-@app.route('/api/news/custom', methods=['POST'])
-def get_custom_news():
-    """API endpoint to get news for a custom topic."""
-    data = request.get_json()
-    topic = data.get('topic', '').strip()
-    
-    if not topic:
-        return jsonify({'error': 'Topic is required'}), 400
-    
-    try:
-        # Run news ingestion for custom topic
-        result = run_news_ingestion_with_embeddings(topic, movie_embeddings, movie_metadata)
-        
-        # Process results
-        relevant_articles = []
-        rejected_articles = []
-        
-        if 'relevant_articles' in result:
-            relevant_articles = result['relevant_articles']
-        if 'rejected_articles' in result:
-            rejected_articles = result['rejected_articles']
-        elif 'agent_output' in result:
-            relevant_articles = [{'title': 'News from Agent', 'content': result['agent_output']}]
-        
-        # Add embedding relevance if available
-        if movie_embeddings:
-            checker = EmbeddingRelevanceChecker()
-            for article in relevant_articles + rejected_articles:
-                if 'title' in article and ('content' in article or 'description' in article):
-                    content = article.get('content', article.get('description', ''))
-                    embedding_results = checker.get_top_matches(
-                        article['title'], 
-                        content, 
-                        movie_embeddings, 
-                        movie_metadata
-                    )
-                    article['embedding_relevance'] = embedding_results
-        
-        return jsonify({
-            'topic': topic,
-            'relevant_articles': relevant_articles,
-            'rejected_articles': rejected_articles,
-            'total_relevant': len(relevant_articles),
-            'total_rejected': len(rejected_articles),
-            'queries_tried': result.get('queries_tried', []),
-            'summary': result.get('summary', ''),
-            'ai_relevance': 'Completed via Agent',
-            'embedding_relevance': 'Available' if movie_embeddings else 'Not available',
-            'timestamp': datetime.now().isoformat()
-        })
-        
-    except Exception as e:
-        print(f"❌ Error getting news for custom topic '{topic}': {e}")
-        return jsonify({
-            'error': str(e),
-            'topic': topic,
-            'articles': []
-        }), 500
-
-
 @app.route('/api/embeddings/status')
 def get_embeddings_status():
     """API endpoint to check embeddings status."""
@@ -335,6 +268,31 @@ def get_embeddings_status():
         'total_movies': len(movie_metadata),
         'embeddings_ready': len(movie_embeddings) == len(movie_metadata)
     })
+
+
+@app.route('/api/llm/status')
+def get_llm_status():
+    """API endpoint to check LLM provider status."""
+    try:
+        current_provider = LLMFactory.create_provider()
+        available_providers = LLMFactory.get_available_providers()
+        
+        return jsonify({
+            'current_provider': current_provider.__class__.__name__.replace('LLMProvider', '').lower(),
+            'current_provider_available': current_provider.is_available(),
+            'available_providers': available_providers,
+            'total_available': len(available_providers),
+            'llm_configured': len(available_providers) > 0
+        })
+    except Exception as e:
+        return jsonify({
+            'error': str(e),
+            'current_provider': 'unknown',
+            'current_provider_available': False,
+            'available_providers': [],
+            'total_available': 0,
+            'llm_configured': False
+        })
 
 
 @app.route('/api/embeddings/recreate', methods=['POST'])

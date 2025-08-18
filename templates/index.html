@@ -77,6 +77,7 @@ let movies = [];
 document.addEventListener('DOMContentLoaded', function() {
     loadMovies();
     checkEmbeddingsStatus();
+    checkLLMStatus();
 });
 
 function loadMovies() {
@@ -396,6 +397,24 @@ function checkEmbeddingsStatus() {
             navbar.appendChild(statusItem);
         })
         .catch(error => console.error('Error checking embeddings status:', error));
+}
+
+function checkLLMStatus() {
+    fetch('/api/llm/status')
+        .then(response => response.json())
+        .then(data => {
+            const statusBadge = document.createElement('span');
+            statusBadge.className = `badge ${data.current_provider_available ? 'bg-success' : 'bg-warning'}`;
+            statusBadge.innerHTML = `<i class="fas fa-robot"></i> LLM: ${data.current_provider}`;
+            
+            // Add to navbar
+            const navbar = document.querySelector('.navbar-nav');
+            const statusItem = document.createElement('li');
+            statusItem.className = 'nav-item';
+            statusItem.appendChild(statusBadge);
+            navbar.appendChild(statusItem);
+        })
+        .catch(error => console.error('Error checking LLM status:', error));
 }
 
 function recreateEmbeddings() {

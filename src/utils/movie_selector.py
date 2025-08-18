@@ -99,7 +99,7 @@ class MovieSelector:
     
     def search_movies(self, query: str) -> List[Dict]:
         """
-        Search movies by title, genre, or keywords.
+        Search movies by title, genre, or keywords using exact matching for titles.
         
         Args:
             query: Search query string
@@ -107,14 +107,32 @@ class MovieSelector:
         Returns:
             List of matching movies
         """
-        query_lower = query.lower()
+        query_lower = query.lower().strip()
         results = []
         
         for movie in self.movies:
-            # Search in title
-            if query_lower in movie['title'].lower():
+            # Exact title match (case-insensitive)
+            movie_title_normalized = movie['title'].lower().strip()
+            
+            # Exact match
+            if query_lower == movie_title_normalized:
                 results.append(movie)
                 continue
+            
+            # Handle cases where query might be missing "The" or have different formatting
+            query_without_the = query_lower.replace("the ", "").strip()
+            movie_without_the = movie_title_normalized.replace("the ", "").strip()
+            
+            if query_without_the == movie_without_the:
+                results.append(movie)
+                continue
+            
+            # Partial title match (more restrictive)
+            if len(query_lower) >= 3 and query_lower in movie_title_normalized:
+                # Additional check: ensure it's not just matching common words like "The"
+                if len(query_lower) > 3 or query_lower not in ["the", "and", "or", "for", "with"]:
+                    results.append(movie)
+                    continue
             
             # Search in genre
             for genre in movie.get('genre', []):
@@ -301,10 +319,11 @@ class MovieSelector:
         """
         title = movie['title']
         year = movie['year']
-        movie_type = movie['type']
+        movie_type = movie.get('type', 'Movie')  # Default to 'Movie' if not specified
         
         # Base queries that work well with GNews API
         base_queries = [
+            f"{title}",
             f"{title} {movie_type}",  # e.g., "PANCHAYAT TV Series"
             f"{title} Review",         # e.g., "PANCHAYAT Review"
             f"{title} Cast",           # e.g., "PANCHAYAT Cast"
@@ -313,16 +332,7 @@ class MovieSelector:
             f"{title} Release",        # e.g., "PANCHAYAT Release"
             f"{title} Awards",         # e.g., "PANCHAYAT Awards"
         ]
-        
-        # Add year-specific queries for recent movies
-        if year >= 2020:
-            year_queries = [
-                f"{title} {year}",
-                f"{title} {year} {movie_type}",
-                f"{title} {year} Review"
-            ]
-            base_queries.extend(year_queries)
-        
+
         # Filter queries to ensure they're short and clean (GNews works better with shorter queries)
         optimized_queries = []
         for query in base_queries:
@@ -337,6 +347,7 @@ class MovieSelector:
         if len(optimized_queries) < 3:
             # Add some fallback queries
             fallback_queries = [
+                f"{title}",
                 f"{title} News",
                 f"{title} Latest",
                 f"{title} Update"
@@ -360,7 +371,7 @@ class MovieSelector:
         context_parts = []
         
         context_parts.append(f"Movie: {movie['title']} ({movie['year']})")
-        context_parts.append(f"Type: {movie['type']}")
+        context_parts.append(f"Type: {movie.get('type', 'Movie')}")
         
         if movie.get('genre'):
             context_parts.append(f"Genre: {', '.join(movie['genre'])}")

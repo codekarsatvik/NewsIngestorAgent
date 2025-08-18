@@ -1,0 +1,160 @@
+{
+  "topic": "The Shawshank Redemption",
+  "movie_info": {
+    "title": "The Shawshank Redemption",
+    "year": 1994,
+    "genre": [
+      "Drama"
+    ],
+    "keywords": [
+      "prison",
+      "hope",
+      "redemption"
+    ],
+    "description": "Two imprisoned men bond over a number of years...",
+    "cast": [
+      "Tim Robbins",
+      "Morgan Freeman"
+    ],
+    "director": "Frank Darabont"
+  },
+  "relevant_articles": [
+    {
+      "title": "The IT: Welcome To Derry Trailer Has A Huge Connection To A Classic Stephen King Movie",
+      "description": "Stephen King's stories are set in a shared universe, and IT: Welcome to Derry has already revealed a connection to The Shawshank Redemption.",
+      "url": "https://www.slashfilm.com/1929227/it-welcome-to-derry-trailer-stephen-king-movie-connection-shawshank-redemption/",
+      "publishedAt": "2025-08-02T23:20:23Z",
+      "source": "/FILM",
+      "query_used": "The Shawshank Redemption",
+      "is_relevant": true,
+      "ai_relevance": "YES",
+      "cosine_similarity": null,
+      "rejection_reason": null
+    },
+    {
+      "title": "The Shawshank Redemption's Biggest Change To Stephen King's Book Makes The Movie Much Better",
+      "description": "The Shawshank Redemption is a relatively faithful adaptation of Stephen King\u2019s book, but it does make a few important changes to enhance the drama.",
+      "url": "https://screenrant.com/the-shawshank-redemption-movie-change-more-violent-book-better/",
+      "publishedAt": "2025-07-29T15:00:49Z",
+      "source": "Screen Rant",
+      "query_used": "The Shawshank Redemption",
+      "is_relevant": true,
+      "ai_relevance": "YES",
+      "cosine_similarity": null,
+      "rejection_reason": null
+    },
+    {
+      "title": "The Shawshank Redemption's Director Made Another Stephen King Adaptation Early In His Career",
+      "description": "Before he helmed movies like The Shawshank Redemption and The Mist, Frank Darabont directed a powerful short film based on one of Stephen King's short stories.",
+      "url": "https://www.slashfilm.com/1908864/the-shawshank-redemption-frank-darabont-stephen-king-adaptation-the-woman-in-the-room/",
+      "publishedAt": "2025-07-15T18:45:00Z",
+      "source": "/FILM",
+      "query_used": "The Shawshank Redemption",
+      "is_relevant": true,
+      "ai_relevance": "YES",
+      "cosine_similarity": null,
+      "rejection_reason": null
+    },
+    {
+      "title": "Don\u2019t Be Surprised If The Life of Chuck Breaks You",
+      "description": "It starts off as a disaster movie and features a marvelous dance sequence, but the Stephen King adaptation that Mike Flanagan\u2019s deeply moving \u2018The Life of Chuck\u2019 most closely resembles is actually \u2018The Shawshank Redemption.\u2019",
+      "url": "https://www.vulture.com/article/the-life-of-chuck-stephen-king-adaptation-movie-review.html",
+      "publishedAt": "2025-06-06T18:52:58Z",
+      "source": "Vulture",
+      "query_used": "The Shawshank Redemption",
+      "is_relevant": true,
+      "ai_relevance": "YES",
+      "cosine_similarity": null,
+      "rejection_reason": null
+    },
+    {
+      "title": "Why Stephen King Fans Think That A New Shawshank Redemption Movie Is On The Way",
+      "description": "Is a remake of The Shawshank Redemption on the way? That's the latest theory inspired by some recent actions taken by Stephen King.",
+      "url": "https://www.slashfilm.com/1876724/stephen-king-shawshank-redemption-copyright-license-new-movie/",
+      "publishedAt": "2025-06-03T17:20:00Z",
+      "source": "/FILM",
+      "query_used": "The Shawshank Redemption",
+      "is_relevant": true,
+      "ai_relevance": "YES",
+      "cosine_similarity": null,
+      "rejection_reason": null
+    }
+  ],
+  "rejected_articles": [],
+  "queries_tried": [
+    {
+      "query": "The Shawshank Redemption",
+      "relevant_articles": [
+        {
+          "title": "The IT: Welcome To Derry Trailer Has A Huge Connection To A Classic Stephen King Movie",
+          "description": "Stephen King's stories are set in a shared universe, and IT: Welcome to Derry has already revealed a connection to The Shawshank Redemption.",
+          "url": "https://www.slashfilm.com/1929227/it-welcome-to-derry-trailer-stephen-king-movie-connection-shawshank-redemption/",
+          "publishedAt": "2025-08-02T23:20:23Z",
+          "source": "/FILM",
+          "query_used": "The Shawshank Redemption",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": null,
+          "rejection_reason": null
+        },
+        {
+          "title": "The Shawshank Redemption's Biggest Change To Stephen King's Book Makes The Movie Much Better",
+          "description": "The Shawshank Redemption is a relatively faithful adaptation of Stephen King\u2019s book, but it does make a few important changes to enhance the drama.",
+          "url": "https://screenrant.com/the-shawshank-redemption-movie-change-more-violent-book-better/",
+          "publishedAt": "2025-07-29T15:00:49Z",
+          "source": "Screen Rant",
+          "query_used": "The Shawshank Redemption",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": null,
+          "rejection_reason": null
+        },
+        {
+          "title": "The Shawshank Redemption's Director Made Another Stephen King Adaptation Early In His Career",
+          "description": "Before he helmed movies like The Shawshank Redemption and The Mist, Frank Darabont directed a powerful short film based on one of Stephen King's short stories.",
+          "url": "https://www.slashfilm.com/1908864/the-shawshank-redemption-frank-darabont-stephen-king-adaptation-the-woman-in-the-room/",
+          "publishedAt": "2025-07-15T18:45:00Z",
+          "source": "/FILM",
+          "query_used": "The Shawshank Redemption",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": null,
+          "rejection_reason": null
+        },
+        {
+          "title": "Don\u2019t Be Surprised If The Life of Chuck Breaks You",
+          "description": "It starts off as a disaster movie and features a marvelous dance sequence, but the Stephen King adaptation that Mike Flanagan\u2019s deeply moving \u2018The Life of Chuck\u2019 most closely resembles is actually \u2018The Shawshank Redemption.\u2019",
+          "url": "https://www.vulture.com/article/the-life-of-chuck-stephen-king-adaptation-movie-review.html",
+          "publishedAt": "2025-06-06T18:52:58Z",
+          "source": "Vulture",
+          "query_used": "The Shawshank Redemption",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": null,
+          "rejection_reason": null
+        },
+        {
+          "title": "Why Stephen King Fans Think That A New Shawshank Redemption Movie Is On The Way",
+          "description": "Is a remake of The Shawshank Redemption on the way? That's the latest theory inspired by some recent actions taken by Stephen King.",
+          "url": "https://www.slashfilm.com/1876724/stephen-king-shawshank-redemption-copyright-license-new-movie/",
+          "publishedAt": "2025-06-03T17:20:00Z",
+          "source": "/FILM",
+          "query_used": "The Shawshank Redemption",
+          "is_relevant": true,
+          "ai_relevance": "YES",
+          "cosine_similarity": null,
+          "rejection_reason": null
+        }
+      ],
+      "rejected_articles": [],
+      "total_found": 5,
+      "relevant_count": 5,
+      "rejected_count": 0
+    }
+  ],
+  "total_relevant": 5,
+  "total_rejected": 0,
+  "summary": "Gemini API call failed: 'parts'",
+  "ai_relevance": "Completed",
+  "embedding_relevance": "Not available"
+}

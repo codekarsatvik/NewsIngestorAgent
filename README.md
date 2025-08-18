@@ -9,10 +9,14 @@ A sophisticated news ingestion system that combines **AI-powered relevance check
 - **Generic name movies** (FRIDAY, HUMAN, THINK, LIGHT, WATER, etc.) for testing relevance
 - Comprehensive metadata: cast, director, genre, keywords, IMDB ratings
 
-### 🤖 **Dual Relevance Checking**
-1. **AI-Based Relevance**: Uses Groq LLM (llama3-8b-8192) for intelligent content analysis
+### 🤖 **Multi-LLM Relevance Checking**
+1. **AI-Based Relevance**: Uses configurable LLM providers for intelligent content analysis
+   - **Groq**: Fast inference with Llama models (default)
+   - **Google Gemini**: Advanced reasoning capabilities
+   - **Custom LLM**: Support for any OpenAI-compatible API
 2. **Embedding-Based Relevance**: Sentence transformers for semantic similarity matching
 3. **Combined Results**: See both AI and embedding relevance scores for each article
+4. **Zero Code Changes**: Switch LLM providers via environment variables only
 
 ### 🌐 **Interactive Web UI**
 - **Movie Selection**: Browse and search through the movie database
@@ -59,14 +63,38 @@ pip install -r requirements.txt
 
 ### 2. **Set Up API Keys**
 Create a `.env` file in the project root:
+
+#### **Basic Configuration (Groq - Default)**
 ```env
 GNEWS_API_KEY=your_gnews_api_key_here
+LLM_PROVIDER=groq
 GROQ_API_KEY=your_groq_api_key_here
+```
+
+#### **Alternative LLM Providers**
+
+**Google Gemini:**
+```env
+GNEWS_API_KEY=your_gnews_api_key_here
+LLM_PROVIDER=gemini
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+
+**Custom LLM (OpenAI-compatible):**
+```env
+GNEWS_API_KEY=your_gnews_api_key_here
+LLM_PROVIDER=custom
+CUSTOM_LLM_API_KEY=your_custom_llm_api_key_here
+CUSTOM_LLM_BASE_URL=https://api.openai.com/v1/chat/completions
+CUSTOM_LLM_MODEL=gpt-3.5-turbo
 ```
 
 **Get API Keys:**
 - **GNews API**: [https://gnews.io/](https://gnews.io/) (Free tier available)
 - **Groq API**: [https://console.groq.com/](https://console.groq.com/) (Free tier available)
+- **Google Gemini**: [https://makersuite.google.com/app/apikey](https://makersuite.google.com/app/apikey) (Free tier available)
+
+**📖 For detailed configuration, see [LLM_CONFIGURATION.md](LLM_CONFIGURATION.md)**
 
 ### 3. **Run the Application**
 ```bash
@@ -94,7 +122,13 @@ The web application will start at: **http://localhost:5000**
 
 ## 🔍 How It Works
 
-### **1. News Fetching**
+### **1. LLM Provider System**
+- **SOLID Principles**: Abstract interface with concrete implementations
+- **Factory Pattern**: Dynamic provider selection based on environment
+- **Zero Coupling**: Switch providers without code changes
+- **Fallback Support**: Graceful degradation if LLM is unavailable
+
+### **2. News Fetching**
 - Uses GNews API with optimized movie-specific queries
 - Generates multiple query variations (e.g., "Title Review", "Title Cast")
 - Handles API errors gracefully with helpful tips
@@ -116,6 +150,17 @@ The web application will start at: **http://localhost:5000**
 
 ## 🧪 Testing
 
+### **Test LLM Provider System**
+```bash
+python test_llm_providers.py
+```
+
+This will test:
+- Provider interface compliance
+- Environment configuration
+- Provider switching functionality
+- SOLID principle implementation
+
 ### **Test the Embedding System**
 ```bash
 python src/utils/embedding_checker.py
@@ -134,8 +179,11 @@ python src/agents/news_agent.py
 ## 🔧 Configuration
 
 ### **Environment Variables**
-- `GNEWS_API_KEY`: Your GNews API key
-- `GROQ_API_KEY`: Your Groq API key
+- `GNEWS_API_KEY`: Your GNews API key (required)
+- `LLM_PROVIDER`: Choose LLM provider: `groq`, `gemini`, or `custom`
+- `GROQ_API_KEY`: Your Groq API key (if using Groq)
+- `GEMINI_API_KEY`: Your Google Gemini API key (if using Gemini)
+- `CUSTOM_LLM_*`: Custom LLM configuration (if using custom provider)
 
 ### **Model Configuration**
 - **LLM Model**: `llama3-8b-8192` (Groq)
