@@ -30,7 +30,7 @@ class LLMProvider(ABC):
         pass
     
     @abstractmethod
-    def generate_search_queries(self, topic: str, movie_info: Dict[str, Any]) -> List[str]:
+    def generate_search_queries(self, topic: str, movie_info: Dict[str, Any], used_search_queries: List[str]) -> List[str]:
         """Generate optimized search queries for a movie topic using the LLM."""
         pass
     
@@ -116,14 +116,14 @@ class GroqLLMProvider(LLMProvider):
         except Exception as e:
             return f"Groq API call failed: {str(e)}"
     
-    def generate_search_queries(self, topic: str, movie_info: Dict[str, Any]) -> List[str]:
+    def generate_search_queries(self, topic: str, movie_info: Dict[str, Any], used_search_queries: List[str]) -> List[str]:
         """Generate optimized search queries for a movie topic using Groq."""
         if not self.is_available():
             return ["Groq API key not configured"]
         
         try:
             # Use enhanced prompt for better query generation
-            prompt = PromptManager.get_enhanced_search_queries_prompt(topic, movie_info)
+            prompt = PromptManager.get_enhanced_search_queries_prompt(topic, movie_info, used_search_queries)
             
             response = requests.post(
                 self.base_url,
@@ -293,14 +293,14 @@ class GeminiLLMProvider(LLMProvider):
         except Exception as e:
             return f"Gemini API call failed: {str(e)}"
     
-    def generate_search_queries(self, topic: str, movie_info: Dict[str, Any]) -> List[str]:
+    def generate_search_queries(self, topic: str, movie_info: Dict[str, Any], used_search_queries: List[str]) -> List[str]:
         """Generate optimized search queries for a movie topic using Gemini."""
         if not self.is_available():
             return ["Gemini API key not configured"]
         
         try:
             # Use enhanced prompt for better query generation
-            prompt = PromptManager.get_enhanced_search_queries_prompt(topic, movie_info)
+            prompt = PromptManager.get_enhanced_search_queries_prompt(topic, movie_info, used_search_queries)
             
             response = requests.post(
                 f"{self.base_url}?key={self.api_key}",
@@ -470,14 +470,14 @@ class CustomLLMProvider(LLMProvider):
         except Exception as e:
             return f"Custom LLM API call failed: {str(e)}"
     
-    def generate_search_queries(self, topic: str, movie_info: Dict[str, Any]) -> List[str]:
+    def generate_search_queries(self, topic: str, movie_info: Dict[str, Any], used_search_queries: List[str]) -> List[str]:
         """Generate optimized search queries for a movie topic using Custom LLM."""
         if not self.is_available():
             return ["Custom LLM not configured"]
         
         try:
             # Use enhanced prompt for better query generation
-            prompt = PromptManager.get_enhanced_search_queries_prompt(topic, movie_info)
+            prompt = PromptManager.get_enhanced_search_queries_prompt(topic, movie_info, used_search_queries)
             
             payload = {
                 "model": self.model,

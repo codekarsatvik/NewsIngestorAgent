@@ -12,7 +12,7 @@ import os
 class EmbeddingRelevanceChecker:
     """Uses embedding similarity to check article relevance to movies."""
     
-    def __init__(self, model_name: str = "all-MiniLM-L6-v2"):
+    def __init__(self, model_name: str = "multi-qa-MiniLM-L6-cos-v1"):
         """
         Initialize the embedding checker.
         

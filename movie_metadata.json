@@ -420,17 +420,77 @@
           "genre": ["Drama"],
           "imdb_rating": 8.8,
           "keywords": ["fight club"]
+        },
+        {
+          "id": 36,
+          "title": "The Naked Gun",
+          "year": 2025,
+          "type": "Movie",
+          "description": "A reboot of the classic comedy franchise following Frank Drebin Jr. as he bumbles through a high-stakes case to save the day.",
+          "cast": ["Liam Neeson", "Pamela Anderson"],
+          "director": "Akiva Schaffer",
+          "genre": ["Comedy", "Action"],
+          "imdb_rating": null,
+          "keywords": ["reboot", "police squad", "slapstick", "Frank Drebin Jr"]
+        },
+        {
+          "id": 37,
+          "title": "The Bad Guys 2",
+          "year": 2025,
+          "type": "Movie",
+          "description": "The crew of reformed animal criminals return for a new animated caper that tests their good intentions and team bonds.",
+          "cast": ["Sam Rockwell", "Awkwafina", "Marc Maron"],
+          "director": "Unknown",
+          "genre": ["Animation", "Comedy", "Adventure"],
+          "imdb_rating": null,
+          "keywords": ["animation", "heist", "DreamWorks", "family"]
+        },
+        {
+          "id": 38,
+          "title": "Freakier Friday",
+          "year": 2025,
+          "type": "Movie",
+          "description": "A new body-swap comedy that reunites mother and daughter for an even crazier, multi-way switch with generational chaos.",
+          "cast": ["Jamie Lee Curtis", "Lindsay Lohan", "Julia Butters"],
+          "director": "Nisha Ganatra",
+          "genre": ["Comedy", "Fantasy", "Family"],
+          "imdb_rating": null,
+          "keywords": ["body swap", "sequel", "mother-daughter", "Disney"]
+        },
+        {
+          "id": 39,
+          "title": "Afterburn",
+          "year": 2025,
+          "type": "Movie",
+          "description": "In a post-apocalyptic world after a solar flare, a treasure hunter races to recover valuable artifacts before ruthless rivals do.",
+          "cast": ["Dave Bautista", "Samuel L. Jackson"],
+          "director": "J.J. Perry",
+          "genre": ["Action", "Sci-Fi", "Adventure"],
+          "imdb_rating": null,
+          "keywords": ["post-apocalyptic", "treasure hunt", "solar flare", "action"]
+        },
+        {
+          "id": 40,
+          "title": "In the Grey",
+          "year": 2025,
+          "type": "Movie",
+          "description": "An action-thriller pairing two operatives on a deadly mission where loyalties blur and survival demands hard choices.",
+          "cast": ["Henry Cavill", "Jake Gyllenhaal"],
+          "director": "Unknown",
+          "genre": ["Action", "Thriller"],
+          "imdb_rating": null,
+          "keywords": ["thriller", "agents", "conspiracy", "mission"]
         }
   ],
   "metadata": {
-    "total_movies": 35,
-    "last_updated": "2024-12-19",
-    "description": "Enhanced movie database with 30 movies including Indian and US films, many with generic names for testing relevance",
+    "total_movies": 40,
+    "last_updated": "2025-08-19",
+    "description": "Enhanced movie database with 40 movies including Indian and US films, plus 5 upcoming U.S. releases",
     "version": "2.0",
     "categories": {
       "generic_names": ["FRIDAY", "HUMAN", "THINK", "LIGHT", "WATER", "FIRE", "EARTH", "AIR", "SPACE", "TIME", "LIFE", "DEATH", "LOVE", "HOPE", "DREAM", "TRUTH", "LIES", "FREEDOM", "JUSTICE", "POWER", "MONEY", "FAMILY", "FRIEND", "HOME", "WORK"],
       "indian_movies": ["PANCHAYAT", "WATER", "FIRE", "EARTH"],
-      "us_movies": ["DROP", "TEACHER", "BLOW", "WEDNESDAY", "FRIDAY", "HUMAN", "THINK", "LIGHT", "AIR", "SPACE", "TIME", "LIFE", "DEATH", "LOVE", "HOPE", "DREAM", "TRUTH", "LIES", "FREEDOM", "JUSTICE", "POWER", "MONEY", "FAMILY", "FRIEND", "HOME", "WORK"]
+      "us_movies": ["DROP", "TEACHER", "BLOW", "WEDNESDAY", "FRIDAY", "HUMAN", "THINK", "LIGHT", "AIR", "SPACE", "TIME", "LIFE", "DEATH", "LOVE", "HOPE", "DREAM", "TRUTH", "LIES", "FREEDOM", "JUSTICE", "POWER", "MONEY", "FAMILY", "FRIEND", "HOME", "WORK", "The Naked Gun", "The Bad Guys 2", "Freakier Friday", "Afterburn", "In the Grey"]
     }
   }
 } 

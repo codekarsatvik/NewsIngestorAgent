@@ -89,7 +89,7 @@ def run_news_ingestion_with_embeddings(movie: Dict, movie_embeddings: Dict = Non
             print(f"\n📡 PHASE 2: Only found {len(relevant_articles)} relevant articles, using LLM for backup queries...")
             
             # Generate LLM backup queries
-            backup_queries = _generate_llm_backup_queries(movie['title'], movie, len(relevant_articles))
+            backup_queries = _generate_llm_backup_queries(movie['title'], movie, len(relevant_articles),initial_queries)
             
             if backup_queries:
                 print(f"🔍 LLM backup queries to try: {backup_queries}")
@@ -221,7 +221,7 @@ def _generate_search_queries(topic: str, movie_info: Dict) -> List[str]:
     return initial_queries
 
 
-def _generate_llm_backup_queries(topic: str, movie_info: Dict, current_relevant_count: int) -> List[str]:
+def _generate_llm_backup_queries(topic: str, movie_info: Dict, current_relevant_count: int, used_search_queries: List[str]) -> List[str]:
     """
     Generate additional search queries using LLM when fallback queries don't yield enough results.
     
@@ -249,7 +249,7 @@ def _generate_llm_backup_queries(topic: str, movie_info: Dict, current_relevant_
         
         if llm_provider.is_available():
             print(f"🤖 Using LLM to generate 2 backup search queries for: '{topic}'")
-            llm_queries = llm_provider.generate_search_queries(topic, movie_info)
+            llm_queries = llm_provider.generate_search_queries(topic, movie_info, used_search_queries)
             
             # Filter out error messages and ensure we have valid queries
             valid_queries = []

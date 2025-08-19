@@ -93,7 +93,7 @@ class PromptManager:
         """
     
     @staticmethod
-    def get_search_queries_prompt(topic: str, movie_info: Dict[str, Any]) -> str:
+    def get_search_queries_prompt(topic: str, movie_info: Dict[str, Any], used_search_queries: List[str]) -> str:
         """
         Get the prompt for generating search queries.
         
@@ -121,21 +121,23 @@ class PromptManager:
         Topic: {topic}
         {movie_context}
         
-        Generate 5-8 search queries that would be effective for finding relevant news articles about this movie.
+        Generate 2-3 search queries that would be effective for finding relevant news articles about this movie.
         The queries should be:
         1. Specific and focused on the movie
         2. Include variations that might catch different types of news (reviews, cast news, box office, etc.)
         3. Optimized for news search engines
-        4. Short and concise (2-4 words typically work best)
+        4. Short and concise (2 words typically work best)
         
         Respond with a JSON array of query strings in this exact format:
         ["query1", "query2", "query3", "query4", "query5"]
+
+        Strictly do not provide already used search queries : {used_search_queries}
         
         Only respond with the JSON array, no additional text.
         """
     
     @staticmethod
-    def get_enhanced_search_queries_prompt(topic: str, movie_info: Dict[str, Any]) -> str:
+    def get_enhanced_search_queries_prompt(topic: str, movie_info: Dict[str, Any], used_search_queries: List[str]) -> str:
         """
         Get an enhanced prompt for generating search queries with more specific instructions.
         
@@ -165,18 +167,17 @@ class PromptManager:
         Topic: {topic}
         {movie_context}
         
-        Generate 6-8 search queries that would be most effective for finding relevant news articles about this movie.
-        
+        Generate 2-4 search queries that would be most effective for finding relevant news articles about this movie.
+        Strictly do not provide already used search queries : {used_search_queries}
         Query Requirements:
-        1. **Primary Query**: Use the exact movie title
-        2. **Review Queries**: Include "review" or "critic" variations
-        3. **Cast Queries**: Include main cast member names
-        4. **Director Queries**: Include director name
-        5. **Industry Queries**: Include "box office", "awards", "sequel", "remake" variations
-        6. **Recent News**: Include "news", "update", "announcement" variations
+        1. **Review Queries**: Include "review" or "critic" variations
+        2. **Cast Queries**: Include main cast member names
+        3. **Director Queries**: Include director name
+        4. **Industry Queries**: Include "box office", "awards", "sequel", "remake" variations
+        5. **Recent News**: Include "news", "update", "announcement" variations
         
         Query Guidelines:
-        - Keep queries short (1-4 words maximum)
+        - Keep queries short (1-2 words maximum)
         - Use exact movie titles when possible
         - Include year for recent movies (2020+)
         - Avoid generic terms like "movie" or "film" unless necessary
